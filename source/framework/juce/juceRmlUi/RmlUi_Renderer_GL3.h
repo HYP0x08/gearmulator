@@ -52,6 +52,9 @@ public:
 	// The viewport should be updated whenever the window size changes.
 	void SetViewport(int viewport_width, int viewport_height, int viewport_offset_x = 0, int viewport_offset_y = 0);
 
+	// Draws the result a quarter turn clockwise, on a backbuffer that has the width and height of the viewport swapped.
+	void SetTurned(bool in_turned) { turned = in_turned; }
+
 	// Sets up OpenGL states for taking rendering commands from RmlUi.
 	void BeginFrame();
 	// Draws the result to the backbuffer and restores OpenGL state.
@@ -118,6 +121,7 @@ private:
 
 	void DrawFullscreenQuad();
 	void DrawFullscreenQuad(Rml::Vector2f uv_offset, Rml::Vector2f uv_scaling = Rml::Vector2f(1.f));
+	void DrawFullscreenQuadTurned();
 
 	void RenderBlur(float sigma, const Gfx::FramebufferData& source_destination, const Gfx::FramebufferData& temp, Rml::Rectanglei window_flipped);
 
@@ -134,6 +138,7 @@ private:
 	int viewport_height = 0;
 	int viewport_offset_x = 0;
 	int viewport_offset_y = 0;
+	bool turned = false;
 
 	Rml::CompiledGeometryHandle fullscreen_quad_geometry = {};
 

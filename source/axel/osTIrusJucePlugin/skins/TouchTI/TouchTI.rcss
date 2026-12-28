@@ -1,0 +1,901 @@
+/* Phone page of OsTIrus, only for landscape: the front panel of the TI2 with its display, the three knobs below it and the
+   sections, one at a time. A dp is 1/412 of the short side of the screen. The page has 865 x 412 dp, less height with the
+   status bar on top and with the keyboard below. Nothing scrolls except lists: the rows share the height there is. */
+
+@spritesheet touch_knob
+{
+	src: touch_knob.png;
+	touch_knob_000: 0px 0px 184px 184px;
+	touch_knob_001: 184px 0px 184px 184px;
+	touch_knob_002: 368px 0px 184px 184px;
+	touch_knob_003: 552px 0px 184px 184px;
+	touch_knob_004: 736px 0px 184px 184px;
+	touch_knob_005: 920px 0px 184px 184px;
+	touch_knob_006: 1104px 0px 184px 184px;
+	touch_knob_007: 1288px 0px 184px 184px;
+	touch_knob_008: 1472px 0px 184px 184px;
+	touch_knob_009: 1656px 0px 184px 184px;
+	touch_knob_010: 1840px 0px 184px 184px;
+	touch_knob_011: 2024px 0px 184px 184px;
+	touch_knob_012: 0px 184px 184px 184px;
+	touch_knob_013: 184px 184px 184px 184px;
+	touch_knob_014: 368px 184px 184px 184px;
+	touch_knob_015: 552px 184px 184px 184px;
+	touch_knob_016: 736px 184px 184px 184px;
+	touch_knob_017: 920px 184px 184px 184px;
+	touch_knob_018: 1104px 184px 184px 184px;
+	touch_knob_019: 1288px 184px 184px 184px;
+	touch_knob_020: 1472px 184px 184px 184px;
+	touch_knob_021: 1656px 184px 184px 184px;
+	touch_knob_022: 1840px 184px 184px 184px;
+	touch_knob_023: 2024px 184px 184px 184px;
+	touch_knob_024: 0px 368px 184px 184px;
+	touch_knob_025: 184px 368px 184px 184px;
+	touch_knob_026: 368px 368px 184px 184px;
+	touch_knob_027: 552px 368px 184px 184px;
+	touch_knob_028: 736px 368px 184px 184px;
+	touch_knob_029: 920px 368px 184px 184px;
+	touch_knob_030: 1104px 368px 184px 184px;
+	touch_knob_031: 1288px 368px 184px 184px;
+	touch_knob_032: 1472px 368px 184px 184px;
+	touch_knob_033: 1656px 368px 184px 184px;
+	touch_knob_034: 1840px 368px 184px 184px;
+	touch_knob_035: 2024px 368px 184px 184px;
+	touch_knob_036: 0px 552px 184px 184px;
+	touch_knob_037: 184px 552px 184px 184px;
+	touch_knob_038: 368px 552px 184px 184px;
+	touch_knob_039: 552px 552px 184px 184px;
+	touch_knob_040: 736px 552px 184px 184px;
+	touch_knob_041: 920px 552px 184px 184px;
+	touch_knob_042: 1104px 552px 184px 184px;
+	touch_knob_043: 1288px 552px 184px 184px;
+	touch_knob_044: 1472px 552px 184px 184px;
+	touch_knob_045: 1656px 552px 184px 184px;
+	touch_knob_046: 1840px 552px 184px 184px;
+	touch_knob_047: 2024px 552px 184px 184px;
+	touch_knob_048: 0px 736px 184px 184px;
+	touch_knob_049: 184px 736px 184px 184px;
+	touch_knob_050: 368px 736px 184px 184px;
+	touch_knob_051: 552px 736px 184px 184px;
+	touch_knob_052: 736px 736px 184px 184px;
+	touch_knob_053: 920px 736px 184px 184px;
+	touch_knob_054: 1104px 736px 184px 184px;
+	touch_knob_055: 1288px 736px 184px 184px;
+	touch_knob_056: 1472px 736px 184px 184px;
+	touch_knob_057: 1656px 736px 184px 184px;
+	touch_knob_058: 1840px 736px 184px 184px;
+	touch_knob_059: 2024px 736px 184px 184px;
+	touch_knob_060: 0px 920px 184px 184px;
+	touch_knob_061: 184px 920px 184px 184px;
+	touch_knob_062: 368px 920px 184px 184px;
+	touch_knob_063: 552px 920px 184px 184px;
+	touch_knob_064: 736px 920px 184px 184px;
+	touch_knob_065: 920px 920px 184px 184px;
+	touch_knob_066: 1104px 920px 184px 184px;
+	touch_knob_067: 1288px 920px 184px 184px;
+	touch_knob_068: 1472px 920px 184px 184px;
+	touch_knob_069: 1656px 920px 184px 184px;
+	touch_knob_070: 1840px 920px 184px 184px;
+	touch_knob_071: 2024px 920px 184px 184px;
+	touch_knob_072: 0px 1104px 184px 184px;
+	touch_knob_073: 184px 1104px 184px 184px;
+	touch_knob_074: 368px 1104px 184px 184px;
+	touch_knob_075: 552px 1104px 184px 184px;
+	touch_knob_076: 736px 1104px 184px 184px;
+	touch_knob_077: 920px 1104px 184px 184px;
+	touch_knob_078: 1104px 1104px 184px 184px;
+	touch_knob_079: 1288px 1104px 184px 184px;
+	touch_knob_080: 1472px 1104px 184px 184px;
+	touch_knob_081: 1656px 1104px 184px 184px;
+	touch_knob_082: 1840px 1104px 184px 184px;
+	touch_knob_083: 2024px 1104px 184px 184px;
+	touch_knob_084: 0px 1288px 184px 184px;
+	touch_knob_085: 184px 1288px 184px 184px;
+	touch_knob_086: 368px 1288px 184px 184px;
+	touch_knob_087: 552px 1288px 184px 184px;
+	touch_knob_088: 736px 1288px 184px 184px;
+	touch_knob_089: 920px 1288px 184px 184px;
+	touch_knob_090: 1104px 1288px 184px 184px;
+	touch_knob_091: 1288px 1288px 184px 184px;
+	touch_knob_092: 1472px 1288px 184px 184px;
+	touch_knob_093: 1656px 1288px 184px 184px;
+	touch_knob_094: 1840px 1288px 184px 184px;
+	touch_knob_095: 2024px 1288px 184px 184px;
+	touch_knob_096: 0px 1472px 184px 184px;
+	touch_knob_097: 184px 1472px 184px 184px;
+	touch_knob_098: 368px 1472px 184px 184px;
+	touch_knob_099: 552px 1472px 184px 184px;
+	touch_knob_100: 736px 1472px 184px 184px;
+	touch_knob_101: 920px 1472px 184px 184px;
+	touch_knob_102: 1104px 1472px 184px 184px;
+	touch_knob_103: 1288px 1472px 184px 184px;
+	touch_knob_104: 1472px 1472px 184px 184px;
+	touch_knob_105: 1656px 1472px 184px 184px;
+	touch_knob_106: 1840px 1472px 184px 184px;
+	touch_knob_107: 2024px 1472px 184px 184px;
+	touch_knob_108: 0px 1656px 184px 184px;
+	touch_knob_109: 184px 1656px 184px 184px;
+	touch_knob_110: 368px 1656px 184px 184px;
+	touch_knob_111: 552px 1656px 184px 184px;
+	touch_knob_112: 736px 1656px 184px 184px;
+	touch_knob_113: 920px 1656px 184px 184px;
+	touch_knob_114: 1104px 1656px 184px 184px;
+	touch_knob_115: 1288px 1656px 184px 184px;
+	touch_knob_116: 1472px 1656px 184px 184px;
+	touch_knob_117: 1656px 1656px 184px 184px;
+	touch_knob_118: 1840px 1656px 184px 184px;
+	touch_knob_119: 2024px 1656px 184px 184px;
+	touch_knob_120: 0px 1840px 184px 184px;
+	touch_knob_121: 184px 1840px 184px 184px;
+	touch_knob_122: 368px 1840px 184px 184px;
+	touch_knob_123: 552px 1840px 184px 184px;
+	touch_knob_124: 736px 1840px 184px 184px;
+	touch_knob_125: 920px 1840px 184px 184px;
+	touch_knob_126: 1104px 1840px 184px 184px;
+	touch_knob_127: 1288px 1840px 184px 184px;
+}
+
+body
+{
+	width: 100%;
+	height: 100%;
+	min-width: 300dp;
+	min-height: 120dp;
+	font-family: Roboto;
+	font-size: 13dp;
+	font-weight: 500;
+	color: #e6e9e8;
+	background-color: #3e4041;
+	decorator: image(touch_panel.png repeat);
+}
+
+#wood
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 11dp;
+	border-top: 1dp #17181a;
+	decorator: image(touch_wood.png fill);
+}
+
+light
+{
+	display: block;
+	width: 10dp;
+	height: 10dp;
+	color: #ff3020;
+	pointer-events: none;
+}
+
+knob light
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* buttons of black rubber */
+
+.tg, .tab
+{
+	box-sizing: border-box;
+	border: 1dp #0c0d0e;
+	border-radius: 4dp;
+	decorator: vertical-gradient(#393c3f #1d1f21);
+	color: #e6e9e8;
+	text-align: center;
+	white-space: nowrap;
+	text-transform: uppercase;
+	font-size: 11dp;
+	font-weight: 600;
+}
+
+.tg:active, .tab:active { decorator: vertical-gradient(#1b1d1f #2a2c2f); }
+
+.tg
+{
+	flex: 0 1 38dp;
+	width: 100%;
+	height: 38dp;
+	line-height: 36dp;
+	position: relative;
+}
+
+.tg light
+{
+	position: absolute;
+	left: 6dp;
+	top: 13dp;
+}
+
+/* sections */
+
+#tabs
+{
+	position: absolute;
+	left: 5dp;
+	right: 5dp;
+	top: 4dp;
+	height: 40dp;
+}
+
+#TouchLcdTab2
+{
+	display: flex;
+	flex-direction: row;
+	height: 100%;
+}
+
+.tab
+{
+	flex: 1 1 0;
+	height: 100%;
+	margin: 0 2dp;
+	padding-top: 15dp;
+	line-height: 22dp;
+	position: relative;
+	color: #a9aeae;
+}
+
+.tab light
+{
+	position: absolute;
+	left: 50%;
+	top: 5dp;
+	margin-left: -5dp;
+}
+
+.tab:checked
+{
+	color: #ffffff;
+	border-color: #8f9796;
+}
+
+/* the display with the knobs that belong to it */
+
+#side
+{
+	position: absolute;
+	left: 0;
+	top: 44dp;
+	bottom: 11dp;
+	width: 232dp;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	padding: 7dp 0 5dp 8dp;
+}
+
+#lcd
+{
+	position: relative;
+	z-index: 0;	/* keeps the layers of the display below the settings and other dialogs */
+	flex: 0 0 86dp;
+	box-sizing: border-box;
+	width: 216dp;
+	height: 86dp;
+	border-radius: 4dp;
+	decorator: vertical-gradient(#f2f6f8 #a4abaf);
+	box-shadow: #000000a0 0 2dp 5dp 0;
+}
+
+#TouchLcd, .glass, #lcd light
+{
+	position: absolute;
+	left: 5dp;
+	top: 5dp;
+	width: 206dp;
+	height: 76dp;
+}
+
+#TouchLcd
+{
+	background-color: #c9d4d6;
+	box-shadow: #4a4f52 0 0 0 2dp;
+}
+
+#lcd light { pointer-events: none; }
+
+.glass
+{
+	pointer-events: none;
+	decorator: vertical-gradient(#ffffff2e #ffffff00);
+	box-shadow: #00000059 0 1dp 5dp 0 inset;
+	z-index: 1;
+}
+
+/* the display draws these texts in dots, here they only take the touches */
+
+#PatchName, #lcd combo, #FocusedParameterName, #FocusedParameterValue
+{
+	position: absolute;
+	color: transparent;
+	white-space: nowrap;
+	overflow: hidden;
+	z-index: 2;
+}
+
+#PatchName { left: 5dp; width: 206dp; top: 24dp; height: 32dp; }
+#FocusedParameterName, #FocusedParameterValue { left: 5dp; width: 1dp; top: 5dp; height: 1dp; }
+
+#lcd combo
+{
+	top: 57dp;
+	height: 24dp;
+	width: 68dp;
+	border: 0 transparent;
+	background-color: transparent;
+	decorator: none;
+}
+
+#lcd combo:active { background-color: #00000030; }
+
+.lk1 { left: 5dp; }
+.lk2 { left: 74dp; }
+.lk3 { left: 143dp; }
+
+#soft
+{
+	flex: 1 1 0;
+	min-height: 0;
+	max-height: 92dp;
+	display: flex;
+	flex-direction: row;
+	width: 216dp;
+	margin-top: 4dp;
+}
+
+#soft knob { height: 100%; flex: 1 1 0; max-height: 92dp; }
+
+#logo
+{
+	flex: 0 0 26dp;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	width: 216dp;
+	height: 26dp;
+	line-height: 26dp;
+	font-family: Koshgarian;
+	font-size: 17dp;
+	color: #d3d8d7;
+}
+
+#logo .line { flex: 1 1 0; height: 1dp; margin: 0 8dp; background-color: #8f9796; }
+#logo .ti { color: #ff3a28; }
+
+#nav
+{
+	flex: 0 1 92dp;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	width: 216dp;
+	height: 92dp;
+	margin-top: 4dp;
+}
+
+#nav .tg
+{
+	flex: 0 0 104dp;
+	width: 104dp;
+	height: 42dp;
+	line-height: 40dp;
+	margin: 2dp;
+}
+
+#nav img { height: 24dp; margin-top: 8dp; }
+#nav light { top: 15dp; left: 10dp; }
+
+/* an upright window has the status bar on the left, which leaves more height */
+@media (min-height: 400dp)
+{
+	#nav { flex: 0 1 128dp; height: 128dp; }
+	#nav .tg { height: 60dp; line-height: 58dp; }
+	#nav img { margin-top: 17dp; }
+	#nav light { top: 24dp; }
+}
+
+/* the display shows the value of the knob that is turned */
+#FocusedParameterTooltip { opacity: 0; }
+
+/* pages, in frames with a light tag as title */
+
+#pages
+{
+	position: absolute;
+	left: 232dp;
+	top: 44dp;
+	right: 0;
+	bottom: 11dp;
+}
+
+.page
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.subs
+{
+	flex: 0 0 30dp;
+	display: flex;
+	flex-direction: row;
+	margin: 4dp 8dp 0 8dp;
+}
+
+.sub
+{
+	flex: 0 1 auto;
+	height: 30dp;
+	line-height: 30dp;
+	padding: 0 13dp 0 20dp;
+	position: relative;
+	white-space: nowrap;
+	text-transform: uppercase;
+	font-size: 11.5dp;
+	color: #a9aeae;
+}
+
+.sub light { position: absolute; left: 4dp; top: 10dp; }
+.sub { box-sizing: border-box; border-bottom: 1.5dp transparent; }
+.sub:checked { color: #ffffff; border-bottom-color: #b4bbba; }
+
+#TouchLcdTab0
+{
+	display: flex;
+	flex-direction: row;
+	margin-left: auto;
+}
+
+.body
+{
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: row;
+	box-sizing: border-box;
+	padding: 2dp 6dp 5dp 6dp;
+}
+
+.col
+{
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.g5 { flex: 2.4 1 0; }
+
+.card
+{
+	flex: 1 1 0;
+	min-height: 0;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	margin: 14dp 3dp 0 3dp;
+	padding: 5dp 4dp 2dp 4dp;
+	border: 1dp #b4bbba;
+	border-radius: 7dp;
+	background-color: #1c2a2a66;
+}
+
+.col .r2 { flex: 2 1 0; }
+.col .r3 { flex: 3 1 0; }
+
+.light { background-color: #c7cfce38; }
+
+.tt
+{
+	position: absolute;
+	left: 10dp;
+	top: -13dp;
+	height: 13dp;
+	line-height: 13dp;
+	padding: 0 9dp;
+	border-radius: 4dp 4dp 0 0;
+	font-family: Koshgarian;
+	font-size: 10dp;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: #1c2022;
+	background-color: #b4bbba;
+}
+
+.row
+{
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: row;
+}
+
+.x2 { flex: 1.7 1 0; }
+
+.cell
+{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	flex: 0 0 25%;
+	width: 25%;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 0 2dp;
+}
+
+.c2 { flex: 0 0 50%; width: 50%; }
+.c3 { flex: 0 0 75%; width: 75%; }
+.c4 { flex: 0 0 100%; width: 100%; }
+.n2 .cell { flex: 0 0 50%; width: 50%; }
+.n3 .cell { flex: 0 0 33.3%; width: 33.3%; }
+.n5 .cell { flex: 0 0 20%; width: 20%; }
+.n8 .cell { flex: 0 0 12.5%; width: 12.5%; }
+.n8 .c2 { flex: 0 0 25%; width: 25%; }
+
+.lb
+{
+	flex: 0 0 14dp;
+	height: 14dp;
+	line-height: 13dp;
+	font-size: 10.5dp;
+	text-align: center;
+	text-transform: uppercase;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.cb { padding: 0 4dp; }
+
+knob
+{
+	position: relative;
+	flex: 1 1 0;
+	min-height: 0;
+	max-height: 84dp;
+	width: 100%;
+	frames: 128;
+	spriteprefix: touch_knob_;
+	speed: 620;
+}
+
+.x2 knob
+{
+	max-height: 140dp;
+	speed: 760;
+}
+
+/* a small display with the choice */
+
+combo
+{
+	box-sizing: border-box;
+	flex: 0 1 34dp;
+	width: 100%;
+	height: 34dp;
+	line-height: 30dp;
+	padding: 0 23dp 0 7dp;	/* the text ends before the arrow */
+	border: 2dp #101213;
+	border-radius: 4dp;
+	background-color: #c9d4d6;
+	decorator: image(arrow_drop_down.png contain right), vertical-gradient(#dbe4e5 #bcc8ca);
+	image-color: #2a2f33;
+	font-size: 13dp;
+	font-weight: 500;
+	color: #1b1f22;
+	white-space: nowrap;
+	overflow: hidden;
+	items-per-column: 1000;
+}
+
+.c1 combo
+{
+	padding: 0 2dp;
+	text-align: center;
+	decorator: vertical-gradient(#dbe4e5 #bcc8ca);
+	font-size: 11.5dp;
+}
+
+combo[param="Bender Scale"] { padding: 0; font-size: 10.5dp; }	/* Exponential */
+combo:active { background-color: #ffffff; }
+
+.stack
+{
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.stack .tg { flex: 0 1 30dp; height: 30dp; line-height: 28dp; margin: 1dp 0; padding-left: 10dp; }
+.stack light { top: 9dp; left: 4dp; }
+.c1 .tg { padding-left: 10dp; }
+.c1 .tg light { left: 4dp; }
+
+/* a row of LEDs with one choice each */
+
+.seg
+{
+	flex: 0 1 42dp;
+	height: 42dp;
+	display: flex;
+	flex-direction: row;
+	box-sizing: border-box;
+	border: 1dp #0c0d0e;
+	border-radius: 4dp;
+	decorator: vertical-gradient(#393c3f #1d1f21);
+}
+
+.sg
+{
+	flex: 1 1 0;
+	position: relative;
+	height: 40dp;
+	padding-top: 17dp;
+	line-height: 20dp;
+	text-align: center;
+	text-transform: uppercase;
+	white-space: nowrap;
+	font-size: 11dp;
+	color: #a9aeae;
+}
+
+.sg light { position: absolute; left: 50%; top: 5dp; margin-left: -5dp; }
+.sg:checked { color: #ffffff; }
+
+/* matrix */
+
+.slot .src { flex: 0 0 38dp; padding: 2dp 4dp; }
+.slot .src combo { height: 34dp; font-weight: 700; }
+.slot .cb combo { font-size: 12dp; }
+
+/* arpeggiator */
+
+#ArpUserGraphics
+{
+	position: relative;
+	flex: 1 1 0;
+	margin: 3dp;
+	border: 2dp #101213;
+	border-radius: 4dp;
+	background-color: #c9d4d6;
+}
+
+.steps .step
+{
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 1dp;
+	box-sizing: border-box;
+}
+
+.step .tg { flex: 0 0 30dp; height: 30dp; line-height: 34dp; font-size: 10dp; }
+.step .tg light { width: 8dp; height: 8dp; left: 50%; top: 3dp; margin-left: -4dp; }
+
+input.fader { flex: 1 1 0; min-height: 0; width: 100%; }
+input.fader slidertrack { width: 4dp; margin-left: 14dp; border-radius: 2dp; background-color: #0c0d0e; }
+
+input.fader sliderbar
+{
+	box-sizing: border-box;
+	width: 28dp;
+	height: 18dp;
+	margin-left: 2dp;
+	border: 1dp #0c0d0e;
+	border-radius: 3dp;
+	decorator: vertical-gradient(#5a5e61 #26282b);
+}
+
+input.fader sliderarrowdec, input.fader sliderarrowinc { width: 0; height: 0; }
+
+/* parts */
+
+.part
+{
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+
+.part .tg { flex: 0 0 62dp; width: 62dp; height: 32dp; line-height: 30dp; font-size: 13dp; }
+.part .tg light { top: 10dp; }
+.part #PartActive { left: 46dp; color: #30d860; }
+
+#PresetName
+{
+	flex: 1 1 0;
+	height: 30dp;
+	line-height: 30dp;
+	margin: 0 6dp;
+	font-size: 14dp;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.part knob { flex: 0 0 44dp; width: 44dp; height: 100%; }
+
+#TouchStatus
+{
+	flex: 1.4 1 0;
+	min-height: 0;
+	margin: 2dp 4dp;
+	line-height: 17dp;
+	font-size: 12dp;
+	white-space: pre-line;
+	overflow: hidden;
+}
+
+/* sounds */
+
+#patchmanager
+{
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: row;
+	padding: 4dp 2dp 0 2dp;
+}
+
+#pmLeft { flex: 0 0 54%; display: flex; flex-direction: row; }
+#pm-tree-datasources { flex: 1.35 1 0; }
+.pmRight { flex: 1 1 0; display: flex; flex-direction: column; }
+
+tree, .list, .grid
+{
+	flex: 1 1 0;
+	min-height: 0;
+	margin: 0 2dp;
+	padding: 3dp;
+	border: 2dp #101213;
+	border-radius: 5dp;
+	background-color: #c9d4d6;
+	color: #1b1f22;
+}
+
+.unused { display: none; }
+
+treenode, .listentry, .gridentry
+{
+	drag: none;
+	box-sizing: border-box;
+	height: 36dp;
+	line-height: 32dp;
+	font-size: 14dp;
+	border-radius: 3dp;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+tree { indent-margin-left: 0; }
+treenode { padding-left: 16dp; font-size: 13dp; }
+treenode:opened { decorator: image(touch_open.png contain left center); image-color: #2a2f33; }
+treenode:closed { decorator: image(touch_closed.png contain left center); image-color: #2a2f33; }
+
+.listentry { padding-left: 4dp; }
+.listentry img, .gridentry img { height: 14dp; margin-right: 5dp; }
+
+treenode:selected, .listentry:selected, .gridentry:selected { background-color: #2a2f33; color: #dbe4e5; }
+
+.pm-count { color: #5b6467; font-style: normal; font-weight: 500; font-size: 11dp; }
+treenode:selected .pm-count { color: #b4bbba; }
+.pm-add { image-color: #2a2f33; height: 16dp; }
+
+input.pm-search
+{
+	box-sizing: border-box;
+	height: 34dp;
+	margin: 4dp 2dp 0 2dp;
+	padding: 7dp 28dp 7dp 8dp;
+	font-size: 14dp;
+	border: 2dp #101213;
+	border-radius: 5dp;
+	color: #1b1f22;
+	background-color: #dbe4e5;
+}
+
+scrollbarvertical { width: 14dp; }
+scrollbarvertical sliderbar { background-color: #868d91; min-height: 44dp; }
+
+/* menus and lists: as wide as the window, with entries for a finger */
+
+.menubox
+{
+	box-sizing: border-box;
+	left: 0;
+	width: 100%;
+	max-height: 90%;
+	padding: 5dp;
+	overflow: hidden auto;
+	border: 0 transparent;
+	border-top: 1dp #b4bbba;
+	border-bottom: 1dp #b4bbba;
+	background-color: #1c1f21;
+	color: #f7f6f2;
+	clip: always;
+}
+
+.menucolumn
+{
+	flex: 1 1 0;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 0;
+}
+
+.menuitem
+{
+	box-sizing: border-box;
+	min-width: 25%;
+	height: 38dp;
+	line-height: 38dp;
+	padding: 0 4dp 0 34dp;
+	font-size: 14dp;
+	border-radius: 4dp;
+	overflow: hidden;
+}
+
+.menuitem:hover, .menuitem:active { background-color: #3a3e41; }
+.menuitem:checked { background-color: #a82314; }
+.menuitem:submenu { padding-right: 34dp; }
+.menuitem:separator { width: 100%; height: 1dp; margin: 3dp 0; background-color: #5a5d59; }
+.menuitem.heading { width: 100%; height: 24dp; line-height: 26dp; padding-left: 8dp; font-size: 12dp; text-transform: uppercase; color: #a9aeae; }
+.menuitem.heading:hover { background-color: transparent; }
+
+/* the settings: what is touched there is as high as a finger needs it */
+
+.settings-compact .settings-category-button { height: 2em; line-height: 2em; }
+.settings-compact .settings-close-button { width: 2.4em; height: 2.2em; line-height: 2.2em; }
+.settings-compact .settings-checkbox { width: 1.5em; min-width: 1.5em; height: 1.5em; }
+.settings-compact .settings-page .button, .settings-compact .settings-skin-tr { height: 2em; line-height: 2em; }
+.settings-compact .settings-page .settings-combo { min-width: 11em; }
+.settings-compact .settings-page combo { flex: 0 0 auto; height: 2em; margin: 0; padding: 0 28dp 0 8dp; font-size: 0.9em; }
+.settings-compact .settings-page combotext { height: 100%; line-height: 1.75em; }
+
+/* a control that the current settings do not use, after everything that sets a display */
+
+.cell.off { display: none; }
+
+/* with the keyboard */
+
+@media (max-height: 300dp)
+{
+	#tabs { height: 32dp; top: 3dp; }
+	.tab { padding-top: 11dp; line-height: 18dp; }
+	.tab light { top: 3dp; width: 8dp; height: 8dp; margin-left: -4dp; }
+	#side, #pages { top: 35dp; bottom: 6dp; }
+	#side { padding-top: 5dp; padding-bottom: 2dp; }
+	#wood { height: 6dp; }
+	#logo { display: none; }
+	#nav { flex: 0 0 34dp; height: 34dp; flex-wrap: nowrap; margin-top: 2dp; }
+	#nav .tg { flex: 1 1 0; height: 32dp; line-height: 30dp; margin: 1dp; }
+	#nav img { margin-top: 3dp; }
+	#nav #TouchKeys { padding-left: 16dp; }
+	#nav light { top: 10dp; left: 4dp; }
+	.subs { flex: 0 0 24dp; margin-top: 1dp; }
+	.sub { height: 24dp; line-height: 24dp; }
+	.sub light { top: 7dp; }
+	.body { padding-bottom: 2dp; }
+	.card { padding-top: 3dp; padding-bottom: 0; }
+	.lb { flex: 0 0 12dp; height: 12dp; line-height: 11dp; font-size: 9.5dp; }
+	.stack .tg { flex: 0 1 19dp; height: 19dp; line-height: 17dp; }
+	.stack light { top: 4dp; }
+}

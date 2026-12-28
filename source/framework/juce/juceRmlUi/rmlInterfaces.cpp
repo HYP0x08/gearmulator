@@ -8,6 +8,7 @@
 #include "rmlElemCanvas.h"
 #include "rmlElemComboBox.h"
 #include "rmlElemKnob.h"
+#include "rmlElemLight.h"
 #include "rmlElemList.h"
 #include "rmlElemListEntry.h"
 #include "rmlElemSplitter.h"
@@ -29,8 +30,8 @@ namespace juceRmlUi
 {
 	namespace
 	{
-		GenericInstancers<ElemButton, ElemCanvas, ElemComboBox, ElemKnob, ElemList, ElemListEntry, ElemSplitter, ElemStrokes, ElemTree, ElemTreeNode> g_instancers
-		                 ("button",   "canvas",   "combo",      "knob",   "list",   "listentry",   "splitter"  , "strokes",   "tree",   "treenode"  );
+		GenericInstancers<ElemButton, ElemCanvas, ElemComboBox, ElemKnob, ElemLight, ElemList, ElemListEntry, ElemSplitter, ElemStrokes, ElemTree, ElemTreeNode> g_instancers
+		                 ("button",   "canvas",   "combo",      "knob",   "light",   "list",   "listentry",   "splitter"  , "strokes",   "tree",   "treenode"  );
 
 		template<size_t... I>
 		void registerOne(Rml::Factory& _factory, std::index_sequence<I...>)

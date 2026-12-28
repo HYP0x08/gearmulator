@@ -1,0 +1,1140 @@
+<rml>
+	<head>
+		<link type="text/rcss" href="tus_default.rcss"/>
+		<link type="text/rcss" href="tus_juceskin.rcss"/>
+		<link type="text/rcss" href="TouchTI.rcss"/>
+		<link type="text/template" href="tus_colorpicker.rml"/>
+	</head>
+	<body id="Root" rootScale="1" windowMode="free" windowWidth="865" windowHeight="412">
+		<div id="tabs">
+			<div id="TouchLcdTab2">
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="0" name="PLAY"><light/>Play</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="1" name="SOUNDS"><light/>Sounds</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="2" name="OSC"><light/>Osc</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="3" name="FILTER"><light/>Filter</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="4" name="ENV"><light/>Env</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="5" name="LFO"><light/>LFO</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="6" name="MATRIX"><light/>Matrix</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="7" name="ARP"><light/>Arp</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="8" name="FX 1"><light/>FX 1</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="9" name="FX 2"><light/>FX 2</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="10" name="PARTS"><light/>Parts</button>
+				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="11" name="SETUP"><light/>Setup</button>
+			</div>
+		</div>
+		<div id="side" data-model="partCurrent">
+			<div id="lcd">
+				<div id="TouchLcd"/><div class="glass"/><light type="backlight"/>
+				<div id="PatchName">-</div>
+				<combo id="TouchLcdKnob0" class="lk1" param="Soft Knob1 ShortName Main"><combotext>-</combotext></combo>
+				<combo id="TouchLcdKnob1" class="lk2" param="Soft Knob2 ShortName Main"><combotext>-</combotext></combo>
+				<combo id="TouchLcdKnob2" class="lk3" param="Soft Knob3 ShortName Main"><combotext>-</combotext></combo>
+				<div id="FocusedParameterName"/><div id="FocusedParameterValue"/>
+			</div>
+			<div id="soft">
+				<knob class="kn" param="Soft Knob Configuration/Value Softknob0"><light/></knob>
+				<knob class="kn" param="Soft Knob Configuration/Value Softknob1"><light/></knob>
+				<knob class="kn" param="Soft Knob Configuration/Value Softknob2"><light/></knob>
+			</div>
+			<div id="logo"><div class="line"/><div class="os">OS</div><div class="ti">TI</div><div class="os">RUS</div><div class="line"/></div>
+			<div id="nav">
+				<button id="PresetPrev" class="tg" isToggle="0"><img src="arrow_left.png"/></button>
+				<button id="PresetNext" class="tg" isToggle="0"><img src="arrow_right.png"/></button>
+				<button id="Menu" class="tg" isToggle="0">Menu</button>
+				<button id="TouchKeys" class="tg" isToggle="1"><light/>Keys</button>
+			</div>
+		</div>
+		<div id="FocusedParameterTooltip"/>
+		<div id="pages">
+			<div class="page" tabgroup="pages" tabpage="0" data-model="partCurrent">
+				<div class="body">
+					<div class="card r3 light">
+						<div class="tt">Filter</div>
+						<div class="row x2">
+							<div class="cell c2"><knob class="kn" param="Cutoff"><light/></knob><div class="lb">Cutoff</div></div>
+							<div class="cell c2"><knob class="kn" param="Filter1 Resonance"><light/></knob><div class="lb">Resonance</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Filter Env Attack"><light/></knob><div class="lb">Attack</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter Env Decay"><light/></knob><div class="lb">Decay</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter Env Sustain"><light/></knob><div class="lb">Sustain</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter1 Env Amt"><light/></knob><div class="lb">Env amount</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">Oscillators, amplifier</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Osc Balance"><light from="center"/></knob><div class="lb">Osc 1 / 2</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc3 Volume"><light/></knob><div class="lb">Osc 3</div></div>
+							<div class="cell c1"><knob class="kn" param="Suboscillator Volume"><light/></knob><div class="lb">Sub osc</div></div>
+							<div class="cell c1"><knob class="kn" param="Noise Volume"><light/></knob><div class="lb">Noise</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Amp Env Attack"><light/></knob><div class="lb">Attack</div></div>
+							<div class="cell c1"><knob class="kn" param="Amp Env Decay"><light/></knob><div class="lb">Decay</div></div>
+							<div class="cell c1"><knob class="kn" param="Amp Env Sustain"><light/></knob><div class="lb">Sustain</div></div>
+							<div class="cell c1"><knob class="kn" param="Amp Env Release"><light/></knob><div class="lb">Release</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1" data-class-off="!(!(Chorus_Type_value == 2 || Chorus_Type_value == 3 || Chorus_Type_value == 6))"><knob class="kn" param="Chorus Mix"><light/></knob><div class="lb">Chorus</div></div>
+							<div class="cell c1" data-class-off="!(Chorus_Type_value == 2 || Chorus_Type_value == 3 || Chorus_Type_value == 6)"><knob class="kn" param="Chorus/Mix2"><light/></knob><div class="lb">Chorus</div></div>
+							<div class="cell c1"><knob class="kn" param="Delay Send"><light/></knob><div class="lb">Delay</div></div>
+							<div class="cell c1"><knob class="kn" param="Reverb Send"><light/></knob><div class="lb">Reverb</div></div>
+							<div class="cell c1"><knob class="kn" param="Patch Volume"><light/></knob><div class="lb">Volume</div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="1">
+				<div class="body">
+					<div id="patchmanager">
+						<div id="pmLeft">
+							<tree id="pm-tree-datasources">
+								<treenode>
+									<div class="pm-name" id="name">Name</div>
+									<div id="count" class="pm-count" countFormat=" %s" countUnknown=" ..."/>
+									<img id="add" class="pm-add" src="pm-add.png"/>
+								</treenode>
+							</tree>
+							<div class="pm-search-box unused">
+								<input id="pm-search-tree-ds" class="pm-search" type="text"/>
+								<img id="pm-search-tree-ds-clear" class="pm-search-clear" src="pm-clear.png"/>
+							</div>
+							<tree id="pm-tree-tags">
+								<treenode>
+									<div class="pm-name" id="name">Name</div>
+									<div id="count" class="pm-count" countFormat=" %s" countUnknown=" ..."/>
+									<img id="add" class="pm-add" src="pm-add.png"/>
+								</treenode>
+							</tree>
+							<div class="pm-search-box unused">
+								<input id="pm-search-tree-tags" class="pm-search" type="text"/>
+								<img id="pm-search-tree-tags-clear" class="pm-search-clear" src="pm-clear.png"/>
+							</div>
+						</div>
+						<div id="pm-layout-list" class="pmRight">
+							<list id="pm-list" class="list pm-list">
+								<listentry class="listentry pm-listentry">
+									<img id="color" src="pm-dot.png"/>
+									<div id="name" class="pm-name">Name</div>
+								</listentry>
+							</list>
+							<div class="pm-search-box">
+								<input id="pm-search-list" class="pm-search" type="text">
+									<div class="input-placeholder">Search</div>
+								</input>
+								<img id="pm-search-list-clear" class="pm-search-clear" src="pm-clear.png"/>
+							</div>
+						</div>
+						<div id="pm-layout-grid" class="pmRight" style="display: none;">
+							<list id="pm-grid" class="grid pm-grid">
+								<listentry class="gridentry pm-gridentry">
+									<img id="color" src="pm-dot.png"/>
+									<div id="name" class="pm-name">Name</div>
+								</listentry>
+							</list>
+							<div class="pm-search-box">
+								<input id="pm-search-grid" class="pm-search" type="text">
+									<div class="input-placeholder">Search</div>
+								</input>
+								<img id="pm-search-grid-clear" class="pm-search-clear" src="pm-clear.png"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="2" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="osc" tabbutton="0"><light/>Osc 1</button>
+					<button class="sub" isToggle="1" tabgroup="osc" tabbutton="1"><light/>Osc 2</button>
+					<button class="sub" isToggle="1" tabgroup="osc" tabbutton="2"><light/>Osc 3, sub</button>
+					<button class="sub" isToggle="1" tabgroup="osc" tabbutton="3"><light/>Mixer</button>
+					<button class="sub" isToggle="1" tabgroup="osc" tabbutton="4"><light/>Unison</button>
+				</div>
+				<div class="body" tabgroup="osc" tabpage="0">
+					<div class="card r3">
+						<div class="tt">Oscillator 1</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Osc1 Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc1 Semitone"><light from="center"/></knob><div class="lb">Semitone</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc1 Keyfollow"><light/></knob><div class="lb">Key follow</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c2 cb" data-class-off="!(Osc1_Mode_value == 0)"><combo param="Osc1 Wave Select"><combotext>-</combotext></combo><div class="lb">Wave</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value == 0)"><knob class="kn" param="Osc1 Shape"><light/></knob><div class="lb">Shape</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value == 0)"><knob class="kn" param="Osc1 Pulsewidth"><light/></knob><div class="lb">P. width</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value == 1)"><knob class="kn" param="Osc1 HyperSaw/Density"><light/></knob><div class="lb">Density</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value == 1)"><knob class="kn" param="Osc1 HyperSaw/DetuneSpread"><light/></knob><div class="lb">Spread</div></div>
+							<div class="cell c2 cb" data-class-off="!(Osc1_Mode_value >= 2 && Osc1_Mode_value <= 7)"><combo param="Osc1 Wavetable/WaveTableSelect"><combotext>-</combotext></combo><div class="lb">Wavetable</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value >= 2 && Osc1_Mode_value <= 7)"><knob class="kn" param="Osc1 Wavetable/WaveTableIndex"><light/></knob><div class="lb">Index</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value >= 2 && Osc1_Mode_value <= 7)"><knob class="kn" param="Osc1 Wavetable/Interpolation"><light/></knob><div class="lb">Smooth</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value >= 4 && Osc1_Mode_value <= 7)"><knob class="kn" param="Osc1 Wavetable/FormantShift"><light from="center"/></knob><div class="lb">Formant</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value == 3 || Osc1_Mode_value == 5 || Osc1_Mode_value == 7)"><knob class="kn" param="Osc1 Wavetable/Internal Detune"><light/></knob><div class="lb">Detune</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value == 5 || Osc1_Mode_value == 7)"><knob class="kn" param="Osc1 Wavetable/Sync"><light/></knob><div class="lb">Sync</div></div>
+							<div class="cell c1" data-class-off="!(Osc1_Mode_value == 3)"><knob class="kn" param="Osc1 Pulsewidth"><light/></knob><div class="lb">P. width</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc1 Shape Velocity"><light from="center"/></knob><div class="lb">Vel &gt; shape</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Common</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Portamento Time"><light/></knob><div class="lb">Portamento</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc Init Phase"><light/></knob><div class="lb">Init phase</div></div>
+							<div class="cell c1"><knob class="kn" param="Punch Intensity"><light/></knob><div class="lb">Punch</div></div>
+							<div class="cell c1"><knob class="kn" param="PulseWidth Velocity"><light from="center"/></knob><div class="lb">Vel &gt; PW</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Transpose"><light from="center"/></knob><div class="lb">Transpose</div></div>
+							<div class="cell c1"><knob class="kn" param="Bender Range Up"><light/></knob><div class="lb">Bend up</div></div>
+							<div class="cell c1"><knob class="kn" param="Bender Range Down"><light/></knob><div class="lb">Bend down</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc Balance"><light from="center"/></knob><div class="lb">Osc 1 / 2</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="osc" tabpage="1">
+					<div class="card r3">
+						<div class="tt">Oscillator 2</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Osc2 Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc2 Semitone"><light from="center"/></knob><div class="lb">Semitone</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc2 Keyfollow"><light/></knob><div class="lb">Key follow</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c2 cb" data-class-off="!(Osc2_Mode_value == 0)"><combo param="Osc2 Wave Select"><combotext>-</combotext></combo><div class="lb">Wave</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 0)"><knob class="kn" param="Osc2 Shape"><light/></knob><div class="lb">Shape</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 0)"><knob class="kn" param="Osc2 Pulsewidth"><light/></knob><div class="lb">P. width</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 1)"><knob class="kn" param="Osc2 HyperSaw/Density"><light/></knob><div class="lb">Density</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 1)"><knob class="kn" param="Osc2 HyperSaw/DetuneSpread"><light/></knob><div class="lb">Spread</div></div>
+							<div class="cell c2 cb" data-class-off="!(Osc2_Mode_value >= 2 && Osc2_Mode_value <= 7)"><combo param="Osc2 Wavetable/WaveTableSelect"><combotext>-</combotext></combo><div class="lb">Wavetable</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value >= 2 && Osc2_Mode_value <= 7)"><knob class="kn" param="Osc2 Wavetable/WaveTableIndex"><light/></knob><div class="lb">Index</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value >= 2 && Osc2_Mode_value <= 7)"><knob class="kn" param="Osc2 Wavetable/Interpolation"><light/></knob><div class="lb">Smooth</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value >= 4 && Osc2_Mode_value <= 7)"><knob class="kn" param="Osc2 Wavetable/FormantShift"><light from="center"/></knob><div class="lb">Formant</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 3 || Osc2_Mode_value == 5 || Osc2_Mode_value == 7)"><knob class="kn" param="Osc2 Wavetable/Internal Detune"><light/></knob><div class="lb">Detune</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 5 || Osc2_Mode_value == 7)"><knob class="kn" param="Osc2 Wavetable/Sync"><light/></knob><div class="lb">Sync</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 3)"><knob class="kn" param="Osc2 Pulsewidth"><light/></knob><div class="lb">P. width</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc2 Shape Velocity"><light from="center"/></knob><div class="lb">Vel &gt; shape</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Sync, FM</div>
+						<div class="row">
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Osc2 Sync"><light/>Sync</button><div class="lb">Osc 1 &gt; 2</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc2 Detune"><light/></knob><div class="lb">Detune</div></div>
+							<div class="cell c2 cb"><combo param="Osc FM Mode"><combotext>-</combotext></combo><div class="lb">FM mode</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 0)"><knob class="kn" param="Osc2 FM Amount"><light/></knob><div class="lb">FM amount</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 0)"><knob class="kn" param="Osc2 Filt Env Amt"><light from="center"/></knob><div class="lb">Env &gt; pitch</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 0)"><knob class="kn" param="FM Filt Env Amt"><light from="center"/></knob><div class="lb">Env &gt; FM</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 1)"><knob class="kn" param="Osc2 HyperSaw/CrossOscSyncFreq"><light/></knob><div class="lb">Sync freq</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 1)"><knob class="kn" param="Osc2 HyperSaw/FilterEnv &gt; Pitch"><light from="center"/></knob><div class="lb">Env &gt; pitch</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value == 1)"><knob class="kn" param="Osc2 HyperSaw/FilterEnv &gt; SyncFrequency"><light from="center"/></knob><div class="lb">Env &gt; sync</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value >= 2 && Osc2_Mode_value <= 7)"><knob class="kn" param="Osc2 Wavetable/FM Amount"><light/></knob><div class="lb">FM amount</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value >= 2 && Osc2_Mode_value <= 7)"><knob class="kn" param="Osc2 Wavetable/FilterEnv &gt; Pitch"><light from="center"/></knob><div class="lb">Env &gt; pitch</div></div>
+							<div class="cell c1" data-class-off="!(Osc2_Mode_value >= 2 && Osc2_Mode_value <= 7)"><knob class="kn" param="Osc2 Wavetable/FilterEnv &gt; FM"><light from="center"/></knob><div class="lb">Env &gt; FM</div></div>
+							<div class="cell c1"><knob class="kn" param="Fm Amount Velocity"><light from="center"/></knob><div class="lb">Vel &gt; FM</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="osc" tabpage="2">
+					<div class="card r2">
+						<div class="tt">Oscillator 3</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Osc3 Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc3 Semitone"><light from="center"/></knob><div class="lb">Semitone</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc3 Detune"><light/></knob><div class="lb">Detune</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Osc3 Volume"><light/></knob><div class="lb">Volume</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Sub, noise</div>
+						<div class="row">
+							<div class="cell c2 cb"><div class="seg"><button class="sg" isToggle="1" param="Suboscillator Shape" valueOn="0"><light/>Square</button><button class="sg" isToggle="1" param="Suboscillator Shape" valueOn="1"><light/>Tri</button></div><div class="lb">Sub shape</div></div>
+							<div class="cell c1"><knob class="kn" param="Suboscillator Volume"><light/></knob><div class="lb">Sub osc</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Noise Color"><light from="center"/></knob><div class="lb">Noise color</div></div>
+							<div class="cell c1"><knob class="kn" param="Noise Volume"><light/></knob><div class="lb">Noise</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="osc" tabpage="3">
+					<div class="card r2">
+						<div class="tt">Oscillators</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Osc Balance"><light from="center"/></knob><div class="lb">Osc 1 / 2</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc Mainvolume"><light/></knob><div class="lb">Osc volume</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc3 Volume"><light/></knob><div class="lb">Osc 3</div></div>
+							<div class="cell c1"><knob class="kn" param="Suboscillator Volume"><light/></knob><div class="lb">Sub osc</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Punch Intensity"><light/></knob><div class="lb">Punch</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Noise, ring modulator</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Noise Volume"><light/></knob><div class="lb">Noise</div></div>
+							<div class="cell c1"><knob class="kn" param="Noise Color"><light from="center"/></knob><div class="lb">Noise color</div></div>
+							<div class="cell c1"><knob class="kn" param="Ringmodulator Volume"><light/></knob><div class="lb">Ring mod</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Patch Volume"><light/></knob><div class="lb">Volume</div></div>
+							<div class="cell c1"><knob class="kn" param="Panorama"><light from="center"/></knob><div class="lb">Panorama</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="osc" tabpage="4">
+					<div class="card r2">
+						<div class="tt">Unison</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Unison Mode"><combotext>-</combotext></combo><div class="lb">Voices</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Unison Detune"><light/></knob><div class="lb">Detune</div></div>
+							<div class="cell c1"><knob class="kn" param="Unison Pan Spread"><light/></knob><div class="lb">Pan spread</div></div>
+							<div class="cell c1"><knob class="kn" param="Unison Lfo Phase"><light from="center"/></knob><div class="lb">LFO phase</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Voice</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Key Mode"><combotext>-</combotext></combo><div class="lb">Key mode</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Portamento Time"><light/></knob><div class="lb">Portamento</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc Init Phase"><light/></knob><div class="lb">Init phase</div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="3" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="filter" tabbutton="0"><light/>Filters</button>
+					<button class="sub" isToggle="1" tabgroup="filter" tabbutton="1"><light/>Routing</button>
+				</div>
+				<div class="body" tabgroup="filter" tabpage="0">
+					<div class="card r3">
+						<div class="tt">Filter 1</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Cutoff"><light/></knob><div class="lb">Cutoff</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter1 Resonance"><light/></knob><div class="lb">Resonance</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter1 Env Amt"><light/></knob><div class="lb">Env amount</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter1 Keyfollow"><light from="center"/></knob><div class="lb">Key follow</div></div>
+						</div>
+						<div class="row low">
+							<div class="cell c4 cb"><div class="seg"><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="0"><light/>LP</button><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="1"><light/>HP</button><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="2"><light/>BP</button><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="3"><light/>BS</button><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="4"><light/>A1</button><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="5"><light/>A2</button><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="6"><light/>A3</button><button class="sg" isToggle="1" param="Filter1 Mode" valueOn="7"><light/>A4</button></div><div class="lb">Mode</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">Filter 2</div>
+						<div class="row">
+							<div class="cell c1" data-class-off="!(Filter2_Cutoff_Link_value == 0)"><knob class="kn" param="Cutoff2"><light/></knob><div class="lb">Cutoff</div></div>
+							<div class="cell c1" data-class-off="!(Filter2_Cutoff_Link_value == 1)"><knob class="kn" param="Cutoff2 Offset"><light from="center"/></knob><div class="lb">Offset</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter2 Resonance"><light/></knob><div class="lb">Resonance</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter2 Env Amt"><light/></knob><div class="lb">Env amount</div></div>
+							<div class="cell c1"><knob class="kn" param="Filter2 Keyfollow"><light from="center"/></knob><div class="lb">Key follow</div></div>
+						</div>
+						<div class="row low">
+							<div class="cell c3 cb"><div class="seg"><button class="sg" isToggle="1" param="Filter2 Mode" valueOn="0"><light/>LP</button><button class="sg" isToggle="1" param="Filter2 Mode" valueOn="1"><light/>HP</button><button class="sg" isToggle="1" param="Filter2 Mode" valueOn="2"><light/>BP</button><button class="sg" isToggle="1" param="Filter2 Mode" valueOn="3"><light/>BS</button></div><div class="lb">Mode</div></div>
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Filter2 Cutoff Link"><light/>Link</button><div class="lb">Cutoff</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="filter" tabpage="1">
+					<div class="card r3">
+						<div class="tt">Routing</div>
+						<div class="row low">
+							<div class="cell c4 cb"><div class="seg"><button class="sg" isToggle="1" param="Filter Routing" valueOn="0"><light/>Ser 4</button><button class="sg" isToggle="1" param="Filter Routing" valueOn="1"><light/>Ser 6</button><button class="sg" isToggle="1" param="Filter Routing" valueOn="2"><light/>Par</button><button class="sg" isToggle="1" param="Filter Routing" valueOn="3"><light/>Split</button></div><div class="lb">Routing</div></div>
+						</div>
+						<div class="row low">
+							<div class="cell c2 cb" data-class-off="!(Filter1_Mode_value <= 3)"><combo param="Saturation Curve"><combotext>-</combotext></combo><div class="lb">Saturation</div></div>
+							<div class="cell c2 cb"><combo param="Filter Keytrack Base"><combotext>-</combotext></combo><div class="lb">Key follow base</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Filter Balance"><light from="center"/></knob><div class="lb">Filter 1 / 2</div></div>
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Filter1 Env Polarity"><light/>Pos</button><div class="lb">Env 1</div></div>
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Filter2 Env Polarity"><light/>Pos</button><div class="lb">Env 2</div></div>
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Filter Select" valueOn="2" valueOff="0"><light/>Link</button><div class="lb">Reso, env</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Velocity</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Flt1 EnvAmt Velocity"><light from="center"/></knob><div class="lb">Env 1</div></div>
+							<div class="cell c1"><knob class="kn" param="Flt2 EnvAmt Velocity"><light from="center"/></knob><div class="lb">Env 2</div></div>
+							<div class="cell c1"><knob class="kn" param="Resonance1 Velocity"><light from="center"/></knob><div class="lb">Reso 1</div></div>
+							<div class="cell c1"><knob class="kn" param="Resonance2 Velocity"><light from="center"/></knob><div class="lb">Reso 2</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Amp Velocity"><light from="center"/></knob><div class="lb">Volume</div></div>
+							<div class="cell c1"><knob class="kn" param="Panorama Velocity"><light from="center"/></knob><div class="lb">Panorama</div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="4" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="env" tabbutton="0"><light/>Filter, amp</button>
+					<button class="sub" isToggle="1" tabgroup="env" tabbutton="1"><light/>Env 3, env 4</button>
+				</div>
+				<div class="body" tabgroup="env" tabpage="0">
+					<div class="col g5">
+						<div class="card r1">
+							<div class="tt">Filter envelope</div>
+							<div class="row n5">
+								<div class="cell c1"><knob class="kn" param="Filter Env Attack"><light/></knob><div class="lb">Attack</div></div>
+								<div class="cell c1"><knob class="kn" param="Filter Env Decay"><light/></knob><div class="lb">Decay</div></div>
+								<div class="cell c1"><knob class="kn" param="Filter Env Sustain"><light/></knob><div class="lb">Sustain</div></div>
+								<div class="cell c1"><knob class="kn" param="Filter Env Sustain Time"><light from="center"/></knob><div class="lb">Slope</div></div>
+								<div class="cell c1"><knob class="kn" param="Filter Env Release"><light/></knob><div class="lb">Release</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Amplifier envelope</div>
+							<div class="row n5">
+								<div class="cell c1"><knob class="kn" param="Amp Env Attack"><light/></knob><div class="lb">Attack</div></div>
+								<div class="cell c1"><knob class="kn" param="Amp Env Decay"><light/></knob><div class="lb">Decay</div></div>
+								<div class="cell c1"><knob class="kn" param="Amp Env Sustain"><light/></knob><div class="lb">Sustain</div></div>
+								<div class="cell c1"><knob class="kn" param="Amp Env Sustain Time"><light from="center"/></knob><div class="lb">Slope</div></div>
+								<div class="cell c1"><knob class="kn" param="Amp Env Release"><light/></knob><div class="lb">Release</div></div>
+							</div>
+						</div>
+					</div>
+					<div class="card r2 g2">
+						<div class="tt">Output</div>
+						<div class="row n2">
+							<div class="cell c1"><knob class="kn" param="Patch Volume"><light/></knob><div class="lb">Volume</div></div>
+							<div class="cell c1"><knob class="kn" param="Panorama"><light from="center"/></knob><div class="lb">Panorama</div></div>
+						</div>
+						<div class="row n2">
+							<div class="cell c1"><knob class="kn" param="Delay Send"><light/></knob><div class="lb">Delay</div></div>
+							<div class="cell c1"><knob class="kn" param="Reverb Send"><light/></knob><div class="lb">Reverb</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="env" tabpage="1">
+					<div class="col">
+						<div class="card r1">
+							<div class="tt">Envelope 3</div>
+							<div class="row n5">
+								<div class="cell c1"><knob class="kn" param="Envelope 3/Attack"><light/></knob><div class="lb">Attack</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 3/Decay"><light/></knob><div class="lb">Decay</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 3/Sustain"><light/></knob><div class="lb">Sustain</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 3/Sustain Time"><light from="center"/></knob><div class="lb">Slope</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 3/Release"><light/></knob><div class="lb">Release</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Envelope 4</div>
+							<div class="row n5">
+								<div class="cell c1"><knob class="kn" param="Envelope 4/Attack"><light/></knob><div class="lb">Attack</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 4/Decay"><light/></knob><div class="lb">Decay</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 4/Sustain"><light/></knob><div class="lb">Sustain</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 4/Sustain Time"><light from="center"/></knob><div class="lb">Slope</div></div>
+								<div class="cell c1"><knob class="kn" param="Envelope 4/Release"><light/></knob><div class="lb">Release</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="5" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="lfo" tabbutton="0"><light id="Lfo1LedOn" on="1"/>LFO 1</button>
+					<button class="sub" isToggle="1" tabgroup="lfo" tabbutton="1"><light id="Lfo2LedOn" on="1"/>LFO 2</button>
+					<button class="sub" isToggle="1" tabgroup="lfo" tabbutton="2"><light id="Lfo3LedOn" on="1"/>LFO 3</button>
+				</div>
+				<div class="body" tabgroup="lfo" tabpage="0">
+					<div class="card r2">
+						<div class="tt">LFO 1</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Lfo1 Rate"><light/></knob><div class="lb">Rate</div></div>
+							<div class="cell c1 cb"><combo param="Lfo1 Clock"><combotext>-</combotext></combo><div class="lb">Clock</div></div>
+							<div class="cell c2 cb"><combo param="Lfo1 Shape"><combotext>-</combotext></combo><div class="lb">Shape</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Lfo1 Symmetry"><light from="center"/></knob><div class="lb">Contour</div></div>
+							<div class="cell c1"><knob class="kn" param="Lfo1 Keyfollow"><light/></knob><div class="lb">Key follow</div></div>
+							<div class="cell c1"><knob class="kn" param="Lfo1 Keytrigger"><light/></knob><div class="lb">Trig phase</div></div>
+							<div class="cell c1"><div class="stack"><button class="tg" isToggle="1" param="Lfo1 Env Mode"><light/>Env</button><button class="tg" isToggle="1" param="Lfo1 Mode"><light/>Mono</button></div><div class="lb">Mode</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">Destination</div>
+						<div class="row n3">
+							<div class="cell c1"><knob class="kn" param="Osc1 Lfo1 Amount"><light from="center"/></knob><div class="lb">Osc 1 pitch</div></div>
+							<div class="cell c1"><knob class="kn" param="Osc2 Lfo1 Amount"><light from="center"/></knob><div class="lb">Osc 2 pitch</div></div>
+							<div class="cell c1"><knob class="kn" param="PW Lfo1 Amount"><light from="center"/></knob><div class="lb">Pulse width</div></div>
+						</div>
+						<div class="row n3">
+							<div class="cell c1"><knob class="kn" param="Reso Lfo1 Amount"><light from="center"/></knob><div class="lb">Resonance</div></div>
+							<div class="cell c1"><knob class="kn" param="FiltGain Lfo1 Amount"><light from="center"/></knob><div class="lb">Filter gain</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="LFO1 Assign Dest"><combotext>-</combotext></combo><div class="lb">Assign</div></div>
+							<div class="cell c1"><knob class="kn" param="LFO1 Assign Amount"><light from="center"/></knob><div class="lb">Amount</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="lfo" tabpage="1">
+					<div class="card r2">
+						<div class="tt">LFO 2</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Lfo2 Rate"><light/></knob><div class="lb">Rate</div></div>
+							<div class="cell c1 cb"><combo param="Lfo2 Clock"><combotext>-</combotext></combo><div class="lb">Clock</div></div>
+							<div class="cell c2 cb"><combo param="Lfo2 Shape"><combotext>-</combotext></combo><div class="lb">Shape</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Lfo2 Symmetry"><light from="center"/></knob><div class="lb">Contour</div></div>
+							<div class="cell c1"><knob class="kn" param="Lfo2 Keyfollow"><light/></knob><div class="lb">Key follow</div></div>
+							<div class="cell c1"><knob class="kn" param="Lfo2 Keytrigger"><light/></knob><div class="lb">Trig phase</div></div>
+							<div class="cell c1"><div class="stack"><button class="tg" isToggle="1" param="Lfo2 Env Mode"><light/>Env</button><button class="tg" isToggle="1" param="Lfo2 Mode"><light/>Mono</button></div><div class="lb">Mode</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">Destination</div>
+						<div class="row n3">
+							<div class="cell c1"><knob class="kn" param="Cutoff1 Lfo2 Amount"><light from="center"/></knob><div class="lb">Cutoff 1</div></div>
+							<div class="cell c1"><knob class="kn" param="Cutoff2 Lfo2 Amount"><light from="center"/></knob><div class="lb">Cutoff 2</div></div>
+							<div class="cell c1"><knob class="kn" param="Shape Lfo2 Amount"><light from="center"/></knob><div class="lb">Shape</div></div>
+						</div>
+						<div class="row n3">
+							<div class="cell c1"><knob class="kn" param="Pan Lfo2 Amount"><light from="center"/></knob><div class="lb">Panorama</div></div>
+							<div class="cell c1"><knob class="kn" param="FM Lfo2 Amount"><light from="center"/></knob><div class="lb">FM</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="LFO2 Assign Dest"><combotext>-</combotext></combo><div class="lb">Assign</div></div>
+							<div class="cell c1"><knob class="kn" param="LFO2 Assign Amount"><light from="center"/></knob><div class="lb">Amount</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="lfo" tabpage="2">
+					<div class="card r2">
+						<div class="tt">LFO 3</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Lfo3 Rate"><light/></knob><div class="lb">Rate</div></div>
+							<div class="cell c1 cb"><combo param="Lfo3 Clock"><combotext>-</combotext></combo><div class="lb">Clock</div></div>
+							<div class="cell c2 cb"><combo param="Lfo3 Shape"><combotext>-</combotext></combo><div class="lb">Shape</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Lfo3 Keyfollow"><light/></knob><div class="lb">Key follow</div></div>
+							<div class="cell c1"><knob class="kn" param="Lfo3 Fade-In Time"><light/></knob><div class="lb">Fade in</div></div>
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Lfo3 Mode"><light/>Mono</button><div class="lb">Mode</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Destination</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Lfo3 Destination"><combotext>-</combotext></combo><div class="lb">Assign</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Osc Lfo3 Amount"><light/></knob><div class="lb">Amount</div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="6" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="matrix" tabbutton="0"><light/>Slot 1 - 3</button>
+					<button class="sub" isToggle="1" tabgroup="matrix" tabbutton="1"><light/>Slot 4 - 6</button>
+				</div>
+				<div class="body" tabgroup="matrix" tabpage="0">
+					<div class="card r3 slot">
+						<div class="tt">Slot 1</div>
+						<div class="src"><combo param="Assign1 Source"><combotext>-</combotext></combo></div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign1 Destination"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign1 Amount"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 1 Destination 2"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 1 Amount 2"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 1 Destination 3"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 1 Amount 3"><light from="center"/></knob></div>
+						</div>
+					</div>
+					<div class="card r3 slot">
+						<div class="tt">Slot 2</div>
+						<div class="src"><combo param="Assign2 Source"><combotext>-</combotext></combo></div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign2 Destination1"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign2 Amount1"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign2 Destination2"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign2 Amount2"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 2 Destination 3"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 2 Amount 3"><light from="center"/></knob></div>
+						</div>
+					</div>
+					<div class="card r3 slot">
+						<div class="tt">Slot 3</div>
+						<div class="src"><combo param="Assign3 Source"><combotext>-</combotext></combo></div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign3 Destination1"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign3 Amount1"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign3 Destination2"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign3 Amount2"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign3 Destination3"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign3 Amount3"><light from="center"/></knob></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="matrix" tabpage="1">
+					<div class="card r3 slot">
+						<div class="tt">Slot 4</div>
+						<div class="src"><combo param="Assign 4 Source"><combotext>-</combotext></combo></div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 4 Destination"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 4 Amount"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 4 Destination 2"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 4 Amount 2"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 4 Destination 3"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 4 Amount 3"><light from="center"/></knob></div>
+						</div>
+					</div>
+					<div class="card r3 slot">
+						<div class="tt">Slot 5</div>
+						<div class="src"><combo param="Assign 5 Source"><combotext>-</combotext></combo></div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 5 Destination"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 5 Amount"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 5 Destination 2"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 5 Amount 2"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 5 Destination 3"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 5 Amount 3"><light from="center"/></knob></div>
+						</div>
+					</div>
+					<div class="card r3 slot">
+						<div class="tt">Slot 6</div>
+						<div class="src"><combo param="Assign 6 Source"><combotext>-</combotext></combo></div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 6 Destination"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 6 Amount"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 6 Destination 2"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 6 Amount 2"><light from="center"/></knob></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Assign 6 Destination 3"><combotext>-</combotext></combo></div>
+							<div class="cell c1"><knob class="kn" param="Assign 6 Amount 3"><light from="center"/></knob></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="7" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="arp" tabbutton="0"><light/>Arpeggiator</button>
+					<button class="sub" isToggle="1" tabgroup="arp" tabbutton="1"><light/>Steps 1 - 16</button>
+					<button class="sub" isToggle="1" tabgroup="arp" tabbutton="2"><light/>Steps 17 - 32</button>
+				</div>
+				<div class="body" tabgroup="arp" tabpage="0">
+					<div class="card r3">
+						<div class="tt">Arpeggiator</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Arp Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+							<div class="cell c2 cb"><combo param="Arp Pattern Selct"><combotext>-</combotext></combo><div class="lb">Pattern</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Arp Clock"><combotext>-</combotext></combo><div class="lb">Clock</div></div>
+							<div class="cell c1 cb"><combo param="Arp Octave Range"><combotext>-</combotext></combo><div class="lb">Octaves</div></div>
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Arp Hold Enable"><light/>Hold</button><div class="lb">Arp</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Arp Note Length"><light from="center"/></knob><div class="lb">Note length</div></div>
+							<div class="cell c1"><knob class="kn" param="Arp Swing"><light/></knob><div class="lb">Swing</div></div>
+							<div class="cell c1"><knob class="kn" param="Clock Tempo"><light/></knob><div class="lb">Tempo</div></div>
+							<div class="cell c1 cb"><combo param="Arpeggiator/UserPatternLength"><combotext>-</combotext></combo><div class="lb">User steps</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">User pattern</div>
+						<div id="ArpUserGraphics" colorActive="1b1f22ff" colorInactive="868d9199" gradient="0.01"/>
+					</div>
+				</div>
+				<div class="body" tabgroup="arp" tabpage="1">
+					<div class="col">
+						<div class="card r3">
+							<div class="tt">Velocity</div>
+							<div class="row steps">
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 1 Velocity"/><button class="tg" isToggle="1" param="Step 1 Bitfield">1</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 2 Velocity"/><button class="tg" isToggle="1" param="Step 2 Bitfield">2</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 3 Velocity"/><button class="tg" isToggle="1" param="Step 3 Bitfield">3</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 4 Velocity"/><button class="tg" isToggle="1" param="Step 4 Bitfield">4</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 5 Velocity"/><button class="tg" isToggle="1" param="Step 5 Bitfield">5</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 6 Velocity"/><button class="tg" isToggle="1" param="Step 6 Bitfield">6</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 7 Velocity"/><button class="tg" isToggle="1" param="Step 7 Bitfield">7</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 8 Velocity"/><button class="tg" isToggle="1" param="Step 8 Bitfield">8</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 9 Velocity"/><button class="tg" isToggle="1" param="Step 9 Bitfield">9</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 10 Velocity"/><button class="tg" isToggle="1" param="Step 10 Bitfield">10</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 11 Velocity"/><button class="tg" isToggle="1" param="Step 11 Bitfield">11</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 12 Velocity"/><button class="tg" isToggle="1" param="Step 12 Bitfield">12</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 13 Velocity"/><button class="tg" isToggle="1" param="Step 13 Bitfield">13</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 14 Velocity"/><button class="tg" isToggle="1" param="Step 14 Bitfield">14</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 15 Velocity"/><button class="tg" isToggle="1" param="Step 15 Bitfield">15</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 16 Velocity"/><button class="tg" isToggle="1" param="Step 16 Bitfield">16</button></div>
+							</div>
+						</div>
+						<div class="card r3">
+							<div class="tt">Length</div>
+							<div class="row steps">
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 1 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 2 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 3 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 4 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 5 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 6 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 7 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 8 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 9 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 10 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 11 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 12 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 13 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 14 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 15 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 16 Length"/></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="arp" tabpage="2">
+					<div class="col">
+						<div class="card r3">
+							<div class="tt">Velocity</div>
+							<div class="row steps">
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 17 Velocity"/><button class="tg" isToggle="1" param="Step 17 Bitfield">17</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 18 Velocity"/><button class="tg" isToggle="1" param="Step 18 Bitfield">18</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 19 Velocity"/><button class="tg" isToggle="1" param="Step 19 Bitfield">19</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 20 Velocity"/><button class="tg" isToggle="1" param="Step 20 Bitfield">20</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 21 Velocity"/><button class="tg" isToggle="1" param="Step 21 Bitfield">21</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 22 Velocity"/><button class="tg" isToggle="1" param="Step 22 Bitfield">22</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 23 Velocity"/><button class="tg" isToggle="1" param="Step 23 Bitfield">23</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 24 Velocity"/><button class="tg" isToggle="1" param="Step 24 Bitfield">24</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 25 Velocity"/><button class="tg" isToggle="1" param="Step 25 Bitfield">25</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 26 Velocity"/><button class="tg" isToggle="1" param="Step 26 Bitfield">26</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 27 Velocity"/><button class="tg" isToggle="1" param="Step 27 Bitfield">27</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 28 Velocity"/><button class="tg" isToggle="1" param="Step 28 Bitfield">28</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 29 Velocity"/><button class="tg" isToggle="1" param="Step 29 Bitfield">29</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 30 Velocity"/><button class="tg" isToggle="1" param="Step 30 Bitfield">30</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 31 Velocity"/><button class="tg" isToggle="1" param="Step 31 Bitfield">31</button></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 32 Velocity"/><button class="tg" isToggle="1" param="Step 32 Bitfield">32</button></div>
+							</div>
+						</div>
+						<div class="card r3">
+							<div class="tt">Length</div>
+							<div class="row steps">
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 17 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 18 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 19 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 20 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 21 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 22 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 23 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 24 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 25 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 26 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 27 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 28 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 29 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 30 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 31 Length"/></div>
+								<div class="step"><input class="fader" type="range" orientation="vertical" param="Step 32 Length"/></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="8" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="fx1" tabbutton="0"><light/>Drive, EQ</button>
+					<button class="sub" isToggle="1" tabgroup="fx1" tabbutton="1"><light/>Chorus, phaser</button>
+					<button class="sub" isToggle="1" tabgroup="fx1" tabbutton="2"><light/>Filter bank, input</button>
+				</div>
+				<div class="body" tabgroup="fx1" tabpage="0">
+					<div class="col">
+						<div class="card r1">
+							<div class="tt">Distortion</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Distortion Curve"><combotext>-</combotext></combo><div class="lb">Curve</div></div>
+								<div class="cell c1" data-class-off="!(Distortion_Curve_value != 0)"><knob class="kn" param="Distortion Intensity"><light/></knob><div class="lb">Drive</div></div>
+								<div class="cell c1" data-class-off="!(Distortion_Curve_value != 0)"><knob class="kn" param="Patch Distortion/Mix"><light/></knob><div class="lb">Mix</div></div>
+								<div class="cell c1" data-class-off="!((Distortion_Curve_value >= 1 && Distortion_Curve_value <= 7) || (Distortion_Curve_value >= 12 && Distortion_Curve_value <= 17))"><knob class="kn" param="Patch Distortion/Treble Booster"><light/></knob><div class="lb">Treble</div></div>
+								<div class="cell c1" data-class-off="!(Distortion_Curve_value == 18 || Distortion_Curve_value == 19)"><knob class="kn" param="Patch Distortion/Quality"><light/></knob><div class="lb">Quality</div></div>
+								<div class="cell c1" data-class-off="!(Distortion_Curve_value == 20 || Distortion_Curve_value == 24)"><knob class="kn" param="Patch Distortion/Tone64"><light/></knob><div class="lb">Tone</div></div>
+								<div class="cell c1" data-class-off="!(Distortion_Curve_value == 22 || Distortion_Curve_value == 23 || Distortion_Curve_value == 26)"><knob class="kn" param="Patch Distortion/Tone127"><light/></knob><div class="lb">Tone</div></div>
+								<div class="cell c1" data-class-off="!((Distortion_Curve_value >= 1 && Distortion_Curve_value <= 7) || (Distortion_Curve_value >= 12 && Distortion_Curve_value <= 17) || (Distortion_Curve_value >= 20 && Distortion_Curve_value <= 26))"><knob class="kn" param="Patch Distortion/High Cut"><light/></knob><div class="lb">High cut</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Character</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Character Type"><combotext>-</combotext></combo><div class="lb">Type</div></div>
+								<div class="cell c1" data-class-off="!(Character_Type_value == 0 || (Character_Type_value >= 7 && Character_Type_value <= 8))"><knob class="kn" param="Bass Intensity"><light/></knob><div class="lb">Intensity</div></div>
+								<div class="cell c1" data-class-off="!(Character_Type_value == 0 || (Character_Type_value >= 7 && Character_Type_value <= 8))"><knob class="kn" param="Bass Tune"><light/></knob><div class="lb">Tune</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Equalizer</div>
+							<div class="row n8">
+								<div class="cell c1"><knob class="kn" param="LowEQ Gain"><light from="center"/></knob><div class="lb">Low gain</div></div>
+								<div class="cell c1"><knob class="kn" param="LowEQ Frequency"><light/></knob><div class="lb">Low freq</div></div>
+								<div class="cell c1"><knob class="kn" param="MidEQ Gain"><light from="center"/></knob><div class="lb">Mid gain</div></div>
+								<div class="cell c1"><knob class="kn" param="MidEQ Frequency"><light/></knob><div class="lb">Mid freq</div></div>
+								<div class="cell c1"><knob class="kn" param="MidEQ Q-Factor"><light/></knob><div class="lb">Mid Q</div></div>
+								<div class="cell c1"><knob class="kn" param="HighEQ Gain"><light from="center"/></knob><div class="lb">High gain</div></div>
+								<div class="cell c1"><knob class="kn" param="HighEQ Frequency"><light/></knob><div class="lb">High freq</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="fx1" tabpage="1">
+					<div class="col">
+						<div class="card r2">
+							<div class="tt">Chorus</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Chorus/Type"><combotext>-</combotext></combo><div class="lb">Type</div></div>
+								<div class="cell c2 cb" data-class-off="!(Chorus_Type_value == 1)"><combo param="Chorus Lfo Shape"><combotext>-</combotext></combo><div class="lb">LFO shape</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 1)"><knob class="kn" param="Chorus Mix"><light/></knob><div class="lb">Mix</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 2 || Chorus_Type_value == 3 || Chorus_Type_value == 6)"><knob class="kn" param="Chorus/Mix2"><light/></knob><div class="lb">Mix</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 1)"><knob class="kn" param="Chorus Feedback"><light/></knob><div class="lb">Feedback</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 1)"><knob class="kn" param="Chorus Delay"><light/></knob><div class="lb">Delay</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 6)"><knob class="kn" param="Chorus/LowHigh Bal"><light/></knob><div class="lb">Low / high</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 6)"><knob class="kn" param="Chorus/Mic Angle"><light/></knob><div class="lb">Mic angle</div></div>
+							</div>
+							<div class="row n8">
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 1 || Chorus_Type_value == 2 || Chorus_Type_value == 5)"><knob class="kn" param="Chorus Rate"><light/></knob><div class="lb">Rate</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value >= 1 && Chorus_Type_value <= 5)"><knob class="kn" param="Chorus Depth"><light/></knob><div class="lb">Depth</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 6)"><knob class="kn" param="Chorus/Distance"><light/></knob><div class="lb">Distance</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 3)"><knob class="kn" param="Chorus/Amount"><light/></knob><div class="lb">Amount</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value >= 2 && Chorus_Type_value <= 5)"><knob class="kn" param="Chorus/X Over"><light/></knob><div class="lb">X over</div></div>
+								<div class="cell c1" data-class-off="!(Chorus_Type_value == 6)"><knob class="kn" param="Chorus/Speed"><light/></knob><div class="lb">Speed</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Phaser</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Phaser Mode"><combotext>-</combotext></combo><div class="lb">Stages</div></div>
+								<div class="cell c1"><knob class="kn" param="Phaser Mix"><light/></knob><div class="lb">Mix</div></div>
+								<div class="cell c1"><knob class="kn" param="Phaser Rate"><light/></knob><div class="lb">Rate</div></div>
+								<div class="cell c1"><knob class="kn" param="Phaser Depth"><light/></knob><div class="lb">Depth</div></div>
+								<div class="cell c1"><knob class="kn" param="Phaser Frequency"><light/></knob><div class="lb">Frequency</div></div>
+								<div class="cell c1"><knob class="kn" param="Phaser Feedback"><light from="center"/></knob><div class="lb">Feedback</div></div>
+								<div class="cell c1"><knob class="kn" param="Phaser Spread"><light/></knob><div class="lb">Spread</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="fx1" tabpage="2">
+					<div class="col">
+						<div class="card r1">
+							<div class="tt">Filter bank</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Filter Bank/Type"><combotext>-</combotext></combo><div class="lb">Type</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value != 0)"><knob class="kn" param="Filter Bank/Mix"><light/></knob><div class="lb">Mix</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value == 1 || Filter_Bank_Type_value == 2 || Filter_Bank_Type_value >= 5)"><knob class="kn" param="Filter Bank/Frequency"><light/></knob><div class="lb">Frequency</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value == 3)"><knob class="kn" param="Filter Bank/Vowel Frequency"><light/></knob><div class="lb">Frequency</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value == 4)"><knob class="kn" param="Filter Bank/Comb Frequency"><light/></knob><div class="lb">Frequency</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value >= 3)"><knob class="kn" param="Filter Bank/Resonance"><light/></knob><div class="lb">Resonance</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value >= 1 && Filter_Bank_Type_value <= 4)"><knob class="kn" param="Filter Bank/Stereo Phase"><light/></knob><div class="lb">Phase</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value >= 5 && Filter_Bank_Type_value <= 8)"><knob class="kn" param="Filter Bank/Filter Type"><light/></knob><div class="lb">Filter type</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value >= 9 && Filter_Bank_Type_value <= 11)"><knob class="kn" param="Filter Bank/Poles"><light/></knob><div class="lb">Poles</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value == 2)"><knob class="kn" param="Filter Bank/Shape L"><light/></knob><div class="lb">Shape L</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value == 2)"><knob class="kn" param="Filter Bank/Shape R"><light/></knob><div class="lb">Shape R</div></div>
+								<div class="cell c1" data-class-off="!(Filter_Bank_Type_value >= 9 && Filter_Bank_Type_value <= 11)"><knob class="kn" param="Filter Bank/Slope"><light/></knob><div class="lb">Slope</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Audio input</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Input Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+								<div class="cell c2 cb" data-class-off="!(Input_Mode_value != 0)"><combo param="Input Select"><combotext>-</combotext></combo><div class="lb">Channel</div></div>
+								<div class="cell c2 cb" data-class-off="!(Input_Mode_value != 0)"><combo param="Atomizer"><combotext>-</combotext></combo><div class="lb">Atomizer</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Envelope follower</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Input Follower Mode"><combotext>-</combotext></combo><div class="lb">Source</div></div>
+								<div class="cell c1" data-class-off="!(Input_Follower_Mode_value != 0)"><knob class="kn" param="Filter Env Sustain"><light/></knob><div class="lb">Level</div></div>
+								<div class="cell c1" data-class-off="!(Input_Follower_Mode_value != 0)"><knob class="kn" param="Filter Env Attack"><light/></knob><div class="lb">Attack</div></div>
+								<div class="cell c1" data-class-off="!(Input_Follower_Mode_value != 0)"><knob class="kn" param="Filter Env Release"><light/></knob><div class="lb">Release</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="9" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="fx2" tabbutton="0"><light/>Delay</button>
+					<button class="sub" isToggle="1" tabgroup="fx2" tabbutton="1"><light/>Reverb</button>
+					<button class="sub" isToggle="1" tabgroup="fx2" tabbutton="2"><light/>Vocoder</button>
+				</div>
+				<div class="body" tabgroup="fx2" tabpage="0">
+					<div class="card r2">
+						<div class="tt">Delay</div>
+						<div class="row n8">
+							<div class="cell c2 cb"><combo param="Delay Type"><combotext>-</combotext></combo><div class="lb">Type</div></div>
+							<div class="cell c2 cb" data-class-off="!(Delay_Type_value == 0)"><combo param="Delay Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+							<div class="cell c1 cb" data-class-off="!(Delay_Type_value == 0)"><combo param="Delay Clock"><combotext>-</combotext></combo><div class="lb">Clock</div></div>
+							<div class="cell c1"><knob class="kn" param="Delay Send"><light/></knob><div class="lb">Send</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value == 0)"><knob class="kn" param="Delay Time"><light/></knob><div class="lb">Time</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value >= 2 && Delay_Type_value <= 3)"><knob class="kn" param="Delay/Tape Delay Time"><light/></knob><div class="lb">Time</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value == 0)"><knob class="kn" param="Delay Feedback"><light/></knob><div class="lb">Feedback</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value >= 1 && Delay_Type_value <= 3)"><knob class="kn" param="Delay/Tape Delay Feedback"><light/></knob><div class="lb">Feedback</div></div>
+							<div class="cell c2 cb" data-class-off="!(Delay_Type_value >= 2 && Delay_Type_value <= 3)"><combo param="Delay Tape Delay Ratio"><combotext>-</combotext></combo><div class="lb">Ratio</div></div>
+						</div>
+						<div class="row n8">
+							<div class="cell c1" data-class-off="!(Delay_Type_value == 0)"><knob class="kn" param="Delay Color"><light from="center"/></knob><div class="lb">Color</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value == 0)"><knob class="kn" param="Dly Rate / Rev Decay"><light/></knob><div class="lb">LFO rate</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value == 0)"><knob class="kn" param="Dly Depth "><light/></knob><div class="lb">LFO depth</div></div>
+							<div class="cell c2 cb" data-class-off="!(Delay_Type_value == 0)"><combo param="Delay Lfo Shape"><combotext>-</combotext></combo><div class="lb">LFO shape</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value >= 1 && Delay_Type_value <= 3)"><knob class="kn" param="Delay/Tape Delay Center Frequency"><light/></knob><div class="lb">Frequency</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value >= 1 && Delay_Type_value <= 3)"><knob class="kn" param="Delay Tape Delay Bandwidth"><light/></knob><div class="lb">Bandwidth</div></div>
+							<div class="cell c1" data-class-off="!(Delay_Type_value >= 1 && Delay_Type_value <= 3)"><knob class="kn" param="Delay/Tape Delay Modulation"><light/></knob><div class="lb">Modulation</div></div>
+							<div class="cell c2 cb" data-class-off="!(Delay_Type_value == 1)"><combo param="Delay Tape Delay Left Clock"><combotext>-</combotext></combo><div class="lb">Left clock</div></div>
+							<div class="cell c2 cb" data-class-off="!(Delay_Type_value == 1)"><combo param="Delay Tape Delay Right Clock"><combotext>-</combotext></combo><div class="lb">Right clock</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="fx2" tabpage="1">
+					<div class="card r2">
+						<div class="tt">Reverb</div>
+						<div class="row n8">
+							<div class="cell c2 cb"><combo param="Reverb Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+							<div class="cell c2 cb"><combo param="Reverb Type"><combotext>-</combotext></combo><div class="lb">Room</div></div>
+							<div class="cell c1"><knob class="kn" param="Reverb Send"><light/></knob><div class="lb">Send</div></div>
+							<div class="cell c1"><knob class="kn" param="Reverb Time"><light/></knob><div class="lb">Time</div></div>
+							<div class="cell c1"><knob class="kn" param="Reverb Damping"><light/></knob><div class="lb">Damping</div></div>
+							<div class="cell c1"><knob class="kn" param="Reverb Color"><light from="center"/></knob><div class="lb">Color</div></div>
+						</div>
+						<div class="row n8">
+							<div class="cell c2 cb"><combo param="Reverb Clock"><combotext>-</combotext></combo><div class="lb">Clock</div></div>
+							<div class="cell c1" data-class-off="!(Reverb_Clock_value == 0)"><knob class="kn" param="Reverb Predelay"><light/></knob><div class="lb">Predelay</div></div>
+							<div class="cell c1" data-class-off="!(Reverb_Mode_value >= 2 && Reverb_Mode_value <= 3)"><knob class="kn" param="Reverb Feedback"><light/></knob><div class="lb">Feedback</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="fx2" tabpage="2">
+					<div class="col">
+						<div class="card r1">
+							<div class="tt">Vocoder</div>
+							<div class="row n8">
+								<div class="cell c2 cb"><combo param="Vocoder Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+								<div class="cell c1 cb" data-class-off="!(Vocoder_Mode_value != 0)"><combo param="Vocoder/Bands"><combotext>-</combotext></combo><div class="lb">Bands</div></div>
+								<div class="cell c1 cb" data-class-off="!(Vocoder_Mode_value != 0)"><button class="tg" isToggle="1" param="Vocoder Link"><light/>Link</button><div class="lb">Car, mod</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Balance"><light/></knob><div class="lb">Balance</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Spectral Balance"><light from="center"/></knob><div class="lb">Spectral</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Attack"><light/></knob><div class="lb">Attack</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Release"><light/></knob><div class="lb">Release</div></div>
+							</div>
+						</div>
+						<div class="card r1">
+							<div class="tt">Carrier, modulator</div>
+							<div class="row n8">
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Carrier Center Frequency"><light/></knob><div class="lb">Center</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Carrier Q Factor"><light/></knob><div class="lb">Carrier Q</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Carrier Frequency Spread"><light/></knob><div class="lb">Car spread</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Modulator Frequency Offset"><light from="center"/></knob><div class="lb">Mod offset</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Modulator Q Factor"><light/></knob><div class="lb">Mod Q</div></div>
+								<div class="cell c1" data-class-off="!(Vocoder_Mode_value != 0)"><knob class="kn" param="Vocoder/Modulator Frequency Spread"><light/></knob><div class="lb">Mod spread</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="10">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="parts" tabbutton="0"><light/>Parts</button>
+					<button class="sub" isToggle="1" tabgroup="parts" tabbutton="1"><light/>Edit part</button>
+					<div id="TouchLcdTab0" filled="1"><button id="PlayModeSingle" name="SINGLE" class="sub" isToggle="1"><light/>Single</button><button id="PlayModeMulti" name="MULTI" class="sub" isToggle="1"><light/>Multi</button></div>
+				</div>
+				<div id="TouchLcdTab1" class="body" tabgroup="parts" tabpage="0">
+					<div class="card r6 parts">
+						<div class="tt">Part 1 - 8</div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 1"><light/>1<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 2"><light/>2<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 3"><light/>3<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 4"><light/>4<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 5"><light/>5<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 6"><light/>6<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 7"><light/>7<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 8"><light/>8<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+					</div>
+					<div class="card r6 parts">
+						<div class="tt">Part 9 - 16</div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 9"><light/>9<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 10"><light/>10<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 11"><light/>11<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 12"><light/>12<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 13"><light/>13<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 14"><light/>14<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 15"><light/>15<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+						<div class="part"><button id="SelectPart" class="tg" isToggle="1" name="PART 16"><light/>16<light id="PartActive" on="1"/></button><div id="PresetName"/><knob id="PartVolume" class="kn"><light/></knob><knob id="PartPan" class="kn"><light from="center"/></knob></div>
+					</div>
+				</div>
+				<div class="body" tabgroup="parts" tabpage="1" data-model="partCurrent">
+					<div class="card r2">
+						<div class="tt">Selected part</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Part Volume"><light/></knob><div class="lb">Volume</div></div>
+							<div class="cell c1"><knob class="kn" param="Panorama"><light from="center"/></knob><div class="lb">Panorama</div></div>
+							<div class="cell c1"><knob class="kn" param="Part Transpose"><light from="center"/></knob><div class="lb">Transpose</div></div>
+							<div class="cell c1"><knob class="kn" param="Part Detune"><light from="center"/></knob><div class="lb">Detune</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c1 cb"><button class="tg" isToggle="1" param="Part Enable"><light/>On</button><div class="lb">Part</div></div>
+							<div class="cell c1 cb"><combo param="Part Midi Channel"><combotext>-</combotext></combo><div class="lb">MIDI ch.</div></div>
+							<div class="cell c2 cb"><combo param="Note Steal Priority"><combotext>-</combotext></combo><div class="lb">Priority</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Keys, output</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Part Low Key"><combotext>-</combotext></combo><div class="lb">Low key</div></div>
+							<div class="cell c2 cb"><combo param="Part High Key"><combotext>-</combotext></combo><div class="lb">High key</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c3 cb"><combo param="Part Output Select"><combotext>-</combotext></combo><div class="lb">Output</div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="page" tabgroup="pages" tabpage="11" data-model="partCurrent">
+				<div class="subs">
+					<button class="sub" isToggle="1" tabgroup="setup" tabbutton="0"><light/>Common</button>
+					<button class="sub" isToggle="1" tabgroup="setup" tabbutton="1"><light/>Soft knobs</button>
+					<button class="sub" isToggle="1" tabgroup="setup" tabbutton="2"><light/>System</button>
+				</div>
+				<div class="body" tabgroup="setup" tabpage="0">
+					<div class="card r3">
+						<div class="tt">Sound</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Transpose"><light from="center"/></knob><div class="lb">Transpose</div></div>
+							<div class="cell c1"><knob class="kn" param="Bender Range Up"><light/></knob><div class="lb">Bend up</div></div>
+							<div class="cell c1"><knob class="kn" param="Bender Range Down"><light/></knob><div class="lb">Bend down</div></div>
+							<div class="cell c1 cb"><combo param="Bender Scale"><combotext>-</combotext></combo><div class="lb">Bend scale</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Key Mode"><combotext>-</combotext></combo><div class="lb">Key mode</div></div>
+							<div class="cell c2 cb"><combo param="Control Smooth Mode"><combotext>-</combotext></combo><div class="lb">Smoothing</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c2 cb"><combo param="Category1"><combotext>-</combotext></combo><div class="lb">Category 1</div></div>
+							<div class="cell c2 cb"><combo param="Category2"><combotext>-</combotext></combo><div class="lb">Category 2</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">Global</div>
+						<div class="row">
+							<div class="cell c1"><knob class="kn" param="Master Volume"><light/></knob><div class="lb">Volume</div></div>
+							<div class="cell c1"><knob class="kn" param="Master Tune"><light from="center"/></knob><div class="lb">Tune</div></div>
+							<div class="cell c1"><knob class="kn" param="Clock Tempo"><light/></knob><div class="lb">Tempo</div></div>
+							<div class="cell c1"><knob class="kn" param="Balance"><light from="center"/></knob><div class="lb">Balance</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="setup" tabpage="1">
+					<div class="card r3">
+						<div class="tt">Soft knob 1</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-1 Single"><combotext>-</combotext></combo><div class="lb">In this sound</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob1 ShortName"><combotext>-</combotext></combo><div class="lb">Name</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-1 Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-1 Dest"><combotext>-</combotext></combo><div class="lb">In all sounds</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">Soft knob 2</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-2 Single"><combotext>-</combotext></combo><div class="lb">In this sound</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob2 ShortName"><combotext>-</combotext></combo><div class="lb">Name</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-2 Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-2 Dest"><combotext>-</combotext></combo><div class="lb">In all sounds</div></div>
+						</div>
+					</div>
+					<div class="card r3">
+						<div class="tt">Soft knob 3</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knobs/Destination 3"><combotext>-</combotext></combo><div class="lb">In this sound</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob3 ShortName"><combotext>-</combotext></combo><div class="lb">Name</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-3 Mode"><combotext>-</combotext></combo><div class="lb">Mode</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo param="Soft Knob-3 Dest"><combotext>-</combotext></combo><div class="lb">In all sounds</div></div>
+						</div>
+					</div>
+				</div>
+				<div class="body" tabgroup="setup" tabpage="2">
+					<div class="card r2">
+						<div class="tt">Sounds</div>
+						<div class="row">
+							<div class="cell c4 cb"><button id="PresetLoad" class="tg" isToggle="0">Load file</button><div class="lb">SysEx, MIDI</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c4 cb"><button id="PresetSave" class="tg" isToggle="0">Save</button><div class="lb">Sound, bank</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Audio, MIDI</div>
+						<div id="TouchStatus"/>
+						<div class="row">
+							<div class="cell c2 cb"><button id="TouchAudio" class="tg" isToggle="0">Audio</button><div class="lb">Device, latency</div></div>
+							<div class="cell c2 cb"><button id="TouchPanic" class="tg" isToggle="0">Panic</button><div class="lb">All notes off</div></div>
+						</div>
+					</div>
+					<div class="card r2">
+						<div class="tt">Device</div>
+						<div class="row">
+							<div class="cell c4 cb"><combo id="RomSelector"><combotext>-</combotext></combo><div class="lb">Firmware</div></div>
+						</div>
+						<div class="row">
+							<div class="cell c2 cb"><button id="TouchFlicker" class="tg" isToggle="1"><light/>LEDs</button><div class="lb">Flicker</div></div>
+							<div class="cell c2 cb"><button id="TouchQuit" class="tg" isToggle="0">Quit</button><div class="lb">App</div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="wood"/>
+	</body>
+</rml>

@@ -24,6 +24,11 @@ SET(ASSETS
 
 addSkin("OsTIrus" "TrancyTI" "skins/TrancyTI" "VirusTI_Trancy.rml")
 
+# for the screen of a phone, see framework/juce/linuxTouchStandalone. Its standalone selects it by this name
+if(${CMAKE_PROJECT_NAME}_LINUX_TOUCH_STANDALONE)
+	addSkin("OsTIrus" "TouchTI" "skins/TouchTI" "TouchTI.rml")
+endif()
+
 buildSkinHeader()
 
 juce_add_binary_data(osTIrusJucePlugin_BinaryData SOURCES ${ASSETS} ${ASSETS_SKINS})

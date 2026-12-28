@@ -7,6 +7,7 @@ option(${CMAKE_PROJECT_NAME}_BUILD_JUCEPLUGIN_CLAP "Build CLAP version of Juce p
 option(${CMAKE_PROJECT_NAME}_BUILD_JUCEPLUGIN_LV2 "Build LV2 version of Juce plugins" off)
 option(${CMAKE_PROJECT_NAME}_BUILD_JUCEPLUGIN_AU "Build AU version of Juce plugins" on)
 option(${CMAKE_PROJECT_NAME}_BUILD_JUCEPLUGIN_Standalone "Build Standalone version of Juce plugins" off)
+option(${CMAKE_PROJECT_NAME}_LINUX_TOUCH_STANDALONE "Standalones for a phone or tablet that runs Linux, see framework/juce/linuxTouchStandalone" off)
 
 set(USE_CLAP ${${CMAKE_PROJECT_NAME}_BUILD_JUCEPLUGIN_CLAP})
 set(USE_LV2 ${${CMAKE_PROJECT_NAME}_BUILD_JUCEPLUGIN_LV2})
@@ -378,6 +379,11 @@ macro(createJucePlugin targetName productName isSynth plugin4CC binaryDataProjec
 
 	if(USE_Standalone AND TARGET ${targetName}_Standalone)
 		add_dependencies(PluginFormat_Standalone ${targetName}_Standalone)
+
+		if(${CMAKE_PROJECT_NAME}_LINUX_TOUCH_STANDALONE AND UNIX AND NOT APPLE)
+			include(${JUCE_CMAKE_DIR}/../framework/juce/linuxTouchStandalone/linuxTouchStandalone.cmake)
+			useLinuxTouchStandalone(${targetName} ${productName})
+		endif()
 
 		# Without this the Standalone package held nothing but the changelog every format gets, so the
 		# program was never shipped at all.

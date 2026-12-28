@@ -164,6 +164,10 @@ namespace juceRmlUi
 		Rml::Vector2f getMinimumDocumentSize() const { return m_minimumDocumentSize; }
 		Rml::Vector2f getMaximumDocumentSize() const { return m_maximumDocumentSize; }
 
+		// True if a transform of this component or of one above it turns it a quarter clockwise, as a program for a
+		// phone does to stay in landscape in an upright window. The OpenGL 2 renderer cannot draw that.
+		bool isTurned() const { return m_turned; }
+
 		void resize(int _width, int _height);
 
 		static void requestUpdate(const Rml::Element* _elem);
@@ -208,6 +212,7 @@ namespace juceRmlUi
 		void createRmlContext(const ContextCreatedCallback& _contextCreatedCallback);
 		void destroyRmlContext();
 		void updateRmlContextDimensions();
+		void updateTurned();
 		bool updateDocumentSize();
 		bool updateDocumentLimits();
 		void startNextFrameTimer();
@@ -274,6 +279,7 @@ namespace juceRmlUi
 
 		bool m_freeWindowMode = false;
 		float m_freeWindowScale = 1.0f;
+		std::atomic<bool> m_turned{false};	// set by the message thread, the render thread reads it too
 		Rml::Vector2f m_minimumDocumentSize{0, 0};
 		Rml::Vector2f m_maximumDocumentSize{FLT_MAX, FLT_MAX};
 

@@ -61,6 +61,9 @@ namespace genericVirusUI
 
 		std::unique_ptr<jucePluginEditorLib::SettingsDeviceSpecific> createDeviceSpecificSettings(const std::string& _templateName, Rml::Element* _root) override;
 
+		// the page for a phone, see linuxTouchStandalone
+		bool useCompactSettings() const override { return getSkin().displayName == "TouchTI"; }
+
 		void setPlayMode(uint8_t _playMode);
 
 	private:

@@ -395,6 +395,7 @@ namespace juceRmlUi
 		glGetIntegerv(GL_VIEWPORT, viewport);
 
 		const Rml::Vector2i size{viewport[2], viewport[3]};
+		const bool turned = m_turned;
 
 		glClearColor(0, 0, 0, 1);
 		glClear(GL_COLOR_BUFFER_BIT);
@@ -404,7 +405,8 @@ namespace juceRmlUi
 
 		if (gl3)
 		{
-			gl3->SetViewport(size.x, size.y);
+			gl3->SetViewport(turned ? size.y : size.x, turned ? size.x : size.y);
+			gl3->SetTurned(turned);
 			gl3->BeginFrame();
 		}
 		else if (gl2)
@@ -1083,7 +1085,14 @@ namespace juceRmlUi
 	float RmlComponent::getOpenGLRenderingScale() const
 	{
 		if (m_openGLContext)
-			return static_cast<float>(m_openGLContext->getRenderingScale());
+		{
+			const auto scale = static_cast<float>(m_openGLContext->getRenderingScale());
+
+			// juce divides the width of the area it covers in the window by the width of the component
+			if (m_turned && getHeight() > 0)
+				return scale * static_cast<float>(getWidth()) / static_cast<float>(getHeight());
+			return scale;
+		}
 
 #ifdef RMLUI_METAL_RENDERER
 		if (m_metalContext)
@@ -1764,6 +1773,8 @@ namespace juceRmlUi
 		if (!m_rmlContext)
 			return;
 
+		updateTurned();
+
 		auto contextDims = m_rmlContext->GetDimensions();
 
 		const auto size = getRenderSize();
@@ -1786,6 +1797,13 @@ namespace juceRmlUi
 			if (zoomed && m_document)
 				m_document->DispatchEvent(Rml::EventId::Resize, Rml::Dictionary());
 		}
+	}
+
+	void RmlComponent::updateTurned()
+	{
+		const auto* top = getTopLevelComponent();
+		const auto right = top->getLocalPoint(this, juce::Point<float>(1.0f, 0.0f)) - top->getLocalPoint(this, juce::Point<float>());
+		m_turned = right.y > std::abs(right.x);
 	}
 
 	void RmlComponent::setFreeWindowScale(const float _scale)

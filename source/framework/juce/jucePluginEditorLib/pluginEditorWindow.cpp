@@ -336,6 +336,11 @@ void EditorWindow::fixParentWindowSize() const
 			parent->setSize(w, h);
 		}
 
+		// Above a transform the size of this window is another one. The Linux touch standalone turns the editor by a
+		// quarter in an upright window: made as wide as the editor, that window no longer is upright
+		if (parent->isTransformed())
+			break;
+
 		parent = parent->getParentComponent();
 	}
 }

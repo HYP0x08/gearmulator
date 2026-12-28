@@ -21,6 +21,7 @@ set(SOURCES
 	rmlElemCanvas.cpp rmlElemCanvas.h
 	rmlLuaCanvas.cpp rmlLuaCanvas.h
 	rmlElemKnob.cpp rmlElemKnob.h
+	rmlElemLight.cpp rmlElemLight.h
 	rmlElemList.cpp rmlElemList.h
 	rmlElemListEntry.cpp rmlElemListEntry.h
 	rmlElemSplitter.cpp rmlElemSplitter.h

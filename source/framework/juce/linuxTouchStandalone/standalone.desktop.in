@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=@PRODUCT@
+Comment=Synthesizer emulation
+Comment[zh_CN]=合成器模拟器
+Exec=@CMAKE_INSTALL_PREFIX@/bin/@PRODUCT@
+Icon=@PRODUCT@
+StartupWMClass=@PRODUCT@
+Terminal=false
+Categories=AudioVideo;Audio;Midi;
+Keywords=synth;synthesizer;midi;

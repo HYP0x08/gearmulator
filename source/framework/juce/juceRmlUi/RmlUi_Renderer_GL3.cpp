@@ -956,14 +956,20 @@ void RenderInterface_GL3::EndFrame()
 
 	// Draw to backbuffer
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
-	glViewport(viewport_offset_x, viewport_offset_y, viewport_width, viewport_height);
+	if (turned)
+		glViewport(viewport_offset_x, viewport_offset_y, viewport_height, viewport_width);
+	else
+		glViewport(viewport_offset_x, viewport_offset_y, viewport_width, viewport_height);
 
 	// Assuming we have an opaque background, we can just write to it with the premultiplied alpha blend mode and we'll get the correct result.
 	// Instead, if we had a transparent destination that didn't use premultiplied alpha, we would need to perform a manual un-premultiplication step.
 	glActiveTexture(GL_TEXTURE0);
 	Gfx::BindTexture(fb_postprocess);
 	UseProgram(ProgramId::Passthrough);
-	DrawFullscreenQuad();
+	if (turned)
+		DrawFullscreenQuadTurned();
+	else
+		DrawFullscreenQuad();
 
 	render_layers.EndFrame();
 
@@ -1350,6 +1356,20 @@ void RenderInterface_GL3::DrawFullscreenQuad(Rml::Vector2f uv_offset, Rml::Vecto
 		for (Rml::Vertex& vertex : mesh.vertices)
 			vertex.tex_coord = (vertex.tex_coord * uv_scaling) + uv_offset;
 	}
+	const Rml::CompiledGeometryHandle geometry = CompileGeometry(mesh.vertices, mesh.indices);
+	RenderGeometry(geometry, {}, RenderInterface_GL3::TexturePostprocess);
+	ReleaseGeometry(geometry);
+}
+
+void RenderInterface_GL3::DrawFullscreenQuadTurned()
+{
+	Rml::Mesh mesh;
+	Rml::MeshUtilities::GenerateQuad(mesh, Rml::Vector2f(-1), Rml::Vector2f(2), {});
+
+	// The left edge of the picture ends up at the top, its upper edge on the right. Both have the origin at the bottom left.
+	for (Rml::Vertex& vertex : mesh.vertices)
+		vertex.tex_coord = Rml::Vector2f(1.f - vertex.tex_coord.y, vertex.tex_coord.x);
+
 	const Rml::CompiledGeometryHandle geometry = CompileGeometry(mesh.vertices, mesh.indices);
 	RenderGeometry(geometry, {}, RenderInterface_GL3::TexturePostprocess);
 	ReleaseGeometry(geometry);
