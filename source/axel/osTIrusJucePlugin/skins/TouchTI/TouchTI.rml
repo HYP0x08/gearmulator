@@ -22,6 +22,11 @@
 				<button class="tab" isToggle="1" tabgroup="pages" tabbutton="11" name="SETUP"><light/>Setup</button>
 			</div>
 		</div>
+		<div id="meters">
+			<div id="TouchMeterBattery" class="meter"><div class="name">BAT</div><div class="bar"><div class="fill"/></div><div class="value">-</div></div>
+			<div id="TouchMeterCpu" class="meter"><div class="name">CPU</div><div class="bar"><div class="fill"/></div><div class="value">-</div></div>
+			<div id="TouchMeterDsp" class="meter"><div class="name">DSP</div><div class="bar"><div class="fill"/></div><div class="value">-</div></div>
+		</div>
 		<div id="side" data-model="partCurrent">
 			<div id="lcd">
 				<div id="TouchLcd"/><div class="glass"/><light type="backlight"/>
@@ -36,7 +41,10 @@
 				<knob class="kn" param="Soft Knob Configuration/Value Softknob1"><light/></knob>
 				<knob class="kn" param="Soft Knob Configuration/Value Softknob2"><light/></knob>
 			</div>
-			<div id="logo"><div class="line"/><div class="os">OS</div><div class="ti">TI</div><div class="os">RUS</div><div class="line"/></div>
+			<div id="logo">
+				<div class="line"/><div class="os">OS</div><div class="ti">TI</div><div class="os">RUS</div><div class="line"/>
+				<div id="logolight"><div class="line left"/><div class="os">OS</div><div class="ti">TI</div><div class="os">RUS</div><div class="line right"/></div>
+			</div>
 			<div id="nav">
 				<button id="PresetPrev" class="tg" isToggle="0"><img src="arrow_left.png"/></button>
 				<button id="PresetNext" class="tg" isToggle="0"><img src="arrow_right.png"/></button>

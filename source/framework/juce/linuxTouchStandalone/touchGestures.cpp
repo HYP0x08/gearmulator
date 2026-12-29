@@ -10,6 +10,7 @@
 #include "RmlUi/Core/Element.h"
 #include "RmlUi/Core/Event.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace linuxTouch
@@ -19,7 +20,16 @@ namespace linuxTouch
 		constexpr float g_moveThreshold = 8;		// dp
 		constexpr double g_longPressTime = 600;		// milliseconds
 		constexpr float g_slowDownTime = 0.325f;	// seconds
-		constexpr float g_minSpeed = 30;			// pixels per second
+		constexpr float g_minSpeed = 15;			// dp per second, a list stops below it
+
+		// A throw. The speed is the one of the last moments and not of the last move: a finger that is lifted rolls a
+		// few pixels within some milliseconds, the list would go on by itself after each touch
+		constexpr double g_throwTime = 100;			// milliseconds
+		constexpr double g_minThrowTime = 25;
+		constexpr float g_minThrowSpeed = 220;		// dp per second
+		constexpr float g_maxThrowSpeed = 3500;
+
+		constexpr float g_scrollbarWidth = 28;		// dp, for a finger. It is drawn narrower
 
 		constexpr Rml::EventId g_events[] = {Rml::EventId::Mousedown, Rml::EventId::Mousemove, Rml::EventId::Mouseover,
 											 Rml::EventId::Mouseup,   Rml::EventId::Click,     Rml::EventId::Dblclick,
@@ -31,8 +41,7 @@ namespace linuxTouch
 		{
 			for(auto* e = _element; e; e = e->GetParentNode())
 			{
-				if (dynamic_cast<juceRmlUi::ElemKnob*>(e) || e->GetTagName() == "scrollbarvertical" ||
-					e->GetTagName() == "input")
+				if(dynamic_cast<juceRmlUi::ElemKnob*>(e) || e->GetTagName() == "input")
 					return nullptr;
 
 				const auto overflow = e->GetComputedValues().overflow_y();
@@ -43,6 +52,43 @@ namespace linuxTouch
 			}
 			return nullptr;
 		}
+
+		bool isPartOf(const Rml::Element* _element, const Rml::String& _tag)
+		{
+			for(const auto* e = _element; e; e = e->GetParentNode())
+			{
+				if(e->GetTagName() == _tag)
+					return true;
+			}
+			return false;
+		}
+
+		// the elements of a scroll bar are not part of the document
+		Rml::Element* findInnerChild(Rml::Element* _parent, const Rml::String& _tag)
+		{
+			for(int i = _parent ? _parent->GetNumChildren() : 0; _parent && i < _parent->GetNumChildren(true); ++i)
+			{
+				if(auto* child = _parent->GetChild(i); child->GetTagName() == _tag)
+					return child;
+			}
+			return nullptr;
+		}
+
+		// how far the list moves if its scroll bar is moved by one pixel
+		float getScrollbarRatio(Rml::Element& _list)
+		{
+			auto* track = findInnerChild(&_list, "scrollbarvertical");
+			auto* bar = findInnerChild(track, "sliderbar");
+			if(!bar)
+				return 0;
+			const auto way = track->GetBox().GetSize().y - bar->GetBox().GetSize(Rml::BoxArea::Border).y;
+			return way < 1 ? 0 : (_list.GetScrollHeight() - _list.GetClientHeight()) / way;
+		}
+	}
+
+	TouchGestures::TouchGestures(std::function<bool()> _hasSeveralFingers)
+		: m_hasSeveralFingers(std::move(_hasSeveralFingers))
+	{
 	}
 
 	TouchGestures::~TouchGestures()
@@ -103,7 +149,7 @@ namespace linuxTouch
 
 	void TouchGestures::ProcessEvent(Rml::Event& _event)
 	{
-		if(!m_componentGuard)
+		if(!m_componentGuard || _event.GetParameter<int>(g_otherFinger, 0))
 			return;
 
 		switch(_event.GetId())
@@ -124,9 +170,8 @@ namespace linuxTouch
 			if(!m_pressed)
 				break;
 			m_pressed = false;
-			// a finger that rested before it left the list does not throw it
-			if(!m_moved || !m_list || juce::Time::getMillisecondCounterHiRes() - m_lastTime > 60)
-				m_speed = 0;
+			m_speed = m_moved && m_list && m_scrollbarRatio == 0 ? getThrowSpeed() : 0;
+			m_lastTime = juce::Time::getMillisecondCounterHiRes();
 			break;
 		case Rml::EventId::Click:
 		case Rml::EventId::Dblclick:
@@ -144,21 +189,42 @@ namespace linuxTouch
 	void TouchGestures::onPress(const Rml::Event& _event)
 	{
 		// a touch that stops a list which still moves is no click
-		m_blockClick = m_list && std::abs(m_speed) > g_minSpeed * 4;
+		const auto dp = m_component->getContext()->GetDensityIndependentPixelRatio();
+		m_blockClick = m_list && std::abs(m_speed) > g_minSpeed * dp * 4;
 		m_blockHover = false;
 
 		m_pressed = true;
 		m_moved = false;
 		m_pressPos = juceRmlUi::helper::getMousePos(_event);
-		m_pressTime = m_lastTime = juce::Time::getMillisecondCounterHiRes();
-		m_lastY = m_pressPos.y;
+		m_pressTime = juce::Time::getMillisecondCounterHiRes();
 		m_speed = 0;
+		m_track.clear();
 
+		m_scrollbarRatio = 0;
 		m_list.reset();
-		if(auto* list = findList(_event.GetTargetElement()))
+
+		auto* target = _event.GetTargetElement();
+		const auto isScrollbar = isPartOf(target, "scrollbarvertical");
+
+		// By itself the bar scrolls by a page if it is touched but not hit exactly
+		m_blockClick |= isScrollbar;
+
+		// it can be dragged without help, but only there
+		if(isScrollbar && isPartOf(target, "sliderbar"))
+			return;
+
+		if(auto* list = findList(target))
 		{
 			m_list = list->GetObserverPtr(list->GetCoreInstance());
 			m_top = m_pressTop = list->GetScrollTop();
+
+			// it may be on its way to the selected sound, that would go on below the finger
+			list->ScrollTo({list->GetScrollLeft(), m_top}, Rml::ScrollBehavior::Smooth);
+
+			const auto right = list->GetAbsoluteOffset(Rml::BoxArea::Border).x +
+				list->GetBox().GetSize(Rml::BoxArea::Border).x;
+			if(m_pressPos.x > right - g_scrollbarWidth * dp)
+				m_scrollbarRatio = getScrollbarRatio(*list);
 		}
 
 		startTimerHz(60);
@@ -176,8 +242,6 @@ namespace linuxTouch
 
 			m_moved = true;
 			m_pressPos = pos;		// the list starts without a jump
-			m_lastY = pos.y;
-			m_lastTime = juce::Time::getMillisecondCounterHiRes();
 
 			if(m_list)
 				m_blockClick = true;
@@ -187,16 +251,34 @@ namespace linuxTouch
 			return;
 
 		const auto now = juce::Time::getMillisecondCounterHiRes();
-		const auto elapsed = static_cast<float>(now - m_lastTime) * 0.001f;
 
-		if(elapsed > 0.002f)
-		{
-			m_speed += ((m_lastY - pos.y) / elapsed - m_speed) * 0.4f;
-			m_lastY = pos.y;
-			m_lastTime = now;
-		}
+		m_track.emplace_back(now, pos.y);
+		while(now - m_track.front().first > g_throwTime)
+			m_track.pop_front();
 
-		scrollTo(m_pressTop + m_pressPos.y - pos.y);
+		if(m_scrollbarRatio > 0)
+			scrollTo(m_pressTop + (pos.y - m_pressPos.y) * m_scrollbarRatio);
+		else
+			scrollTo(m_pressTop + m_pressPos.y - pos.y);
+	}
+
+	float TouchGestures::getThrowSpeed() const
+	{
+		// a finger that rested before it left the list does not throw it
+		const auto now = juce::Time::getMillisecondCounterHiRes();
+		const auto first = std::find_if(m_track.begin(), m_track.end(),
+										[&](const auto& _t) { return now - _t.first <= g_throwTime; });
+
+		if(first == m_track.end() || m_track.back().first - first->first < g_minThrowTime)
+			return 0;
+
+		// up to now, a finger that has slowed down is slow
+		const auto dp = m_component->getContext()->GetDensityIndependentPixelRatio();
+		const auto speed = (first->second - m_track.back().second) / static_cast<float>(now - first->first) * 1000.0f;
+
+		if(std::abs(speed) < g_minThrowSpeed * dp)
+			return 0;
+		return juce::jlimit(-g_maxThrowSpeed * dp, g_maxThrowSpeed * dp, speed);
 	}
 
 	void TouchGestures::scrollTo(const float _top)
@@ -233,14 +315,18 @@ namespace linuxTouch
 
 		if(m_pressed)
 		{
-			if(m_moved || now - m_pressTime < g_longPressTime)
+			// a finger that rests on a knob while others play or turn something does not ask for a menu
+			if(m_hasSeveralFingers())
+				m_pressTime = now;
+
+			if(m_moved || m_blockClick || now - m_pressTime < g_longPressTime)
 				return;
 			onLongPress();
 			m_component->enqueueUpdate();
 			return;
 		}
 
-		if(!m_list || std::abs(m_speed) < g_minSpeed)
+		if(!m_list || std::abs(m_speed) < g_minSpeed * m_component->getContext()->GetDensityIndependentPixelRatio())
 		{
 			m_speed = 0;
 			stopTimer();

@@ -1,6 +1,6 @@
 /* Phone page of OsTIrus, only for landscape: the front panel of the TI2 with its display, the three knobs below it and the
-   sections, one at a time. A dp is 1/412 of the short side of the screen. The page has 865 x 412 dp, less height with the
-   status bar on top and with the keyboard below. Nothing scrolls except lists: the rows share the height there is. */
+   sections, one at a time. A dp is 1/412 of the short side of the screen. The page has about 865 x 412 dp, less height
+   with a status bar on top and with the keyboard below. Nothing scrolls except lists: the rows share the height there is. */
 
 @spritesheet touch_knob
 {
@@ -218,7 +218,7 @@ knob light
 {
 	position: absolute;
 	left: 5dp;
-	right: 5dp;
+	right: 97dp;
 	top: 4dp;
 	height: 40dp;
 }
@@ -254,6 +254,48 @@ knob light
 	color: #ffffff;
 	border-color: #8f9796;
 }
+
+/* battery and load of the phone, the bars are white, green while it charges and red if it gets critical */
+
+#meters
+{
+	position: absolute;
+	right: 7dp;
+	top: 4dp;
+	width: 88dp;
+	height: 40dp;
+	box-sizing: border-box;
+	padding: 2dp 5dp;
+	border: 1dp #0c0d0e;
+	border-radius: 4dp;
+	background-color: #17181a;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	pointer-events: none;
+}
+
+.meter
+{
+	flex: 0 1 11dp;
+	height: 11dp;
+	line-height: 11dp;
+	font-size: 8.5dp;
+	font-weight: 600;
+	color: #a9aeae;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+
+.meter.none { display: none; }
+.meter .name { flex: 0 0 19dp; width: 19dp; }
+.meter .bar { flex: 1 1 0; height: 4dp; background-color: #3a3d40; }
+.meter .fill { display: block; width: 0; height: 100%; background-color: #d3d8d7; }
+.meter .value { flex: 0 0 25dp; width: 25dp; text-align: right; color: #e6e9e8; }
+.meter.good .fill { background-color: #4cd964; }
+.meter.bad .fill { background-color: #ff3020; }
+.meter.bad .value { color: #ff5a48; }
 
 /* the display with the knobs that belong to it */
 
@@ -351,7 +393,7 @@ knob light
 
 #soft knob { height: 100%; flex: 1 1 0; max-height: 92dp; }
 
-#logo
+#logo, #logolight
 {
 	flex: 0 0 26dp;
 	display: flex;
@@ -361,13 +403,33 @@ knob light
 	width: 216dp;
 	height: 26dp;
 	line-height: 26dp;
+}
+
+#logo
+{
+	position: relative;
 	font-family: Koshgarian;
 	font-size: 17dp;
 	color: #d3d8d7;
+	pointer-events: none;	/* a tap would switch the light off for good, the settings have that too */
 }
 
 #logo .line { flex: 1 1 0; height: 1dp; margin: 0 8dp; background-color: #8f9796; }
-#logo .ti { color: #ff3a28; }
+#logo .ti { color: #5a1912; }
+
+/* the synth lights this with the tempo. The same row again, of which only the letters and the lines can be seen */
+#logolight
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+#logolight .os { color: transparent; }
+#logolight .ti { color: #ff5a46; font-effect: glow(2dp 7dp #ff2818); }
+#logolight .line { height: 2dp; background-color: transparent; }
+#logolight .left { decorator: horizontal-gradient(#ff302000 #ff4a38ff); }
+#logolight .right { decorator: horizontal-gradient(#ff4a38ff #ff302000); }
 
 #nav
 {
@@ -551,7 +613,7 @@ knob light
 	flex: 0 0 14dp;
 	height: 14dp;
 	line-height: 13dp;
-	font-size: 10.5dp;
+	font-size: 10dp;
 	text-align: center;
 	text-transform: uppercase;
 	white-space: nowrap;
@@ -878,13 +940,16 @@ scrollbarvertical sliderbar { background-color: #868d91; min-height: 44dp; }
 
 @media (max-height: 300dp)
 {
-	#tabs { height: 32dp; top: 3dp; }
+	#tabs, #meters { height: 32dp; top: 3dp; }
+	#meters { padding: 0 5dp; }
+	.meter { flex: 0 0 10dp; height: 10dp; line-height: 10dp; }
 	.tab { padding-top: 11dp; line-height: 18dp; }
 	.tab light { top: 3dp; width: 8dp; height: 8dp; margin-left: -4dp; }
 	#side, #pages { top: 35dp; bottom: 6dp; }
 	#side { padding-top: 5dp; padding-bottom: 2dp; }
 	#wood { height: 6dp; }
-	#logo { display: none; }
+	#logo, #logolight { flex: 0 0 15dp; height: 15dp; line-height: 15dp; }
+	#logo { font-size: 13dp; }
 	#nav { flex: 0 0 34dp; height: 34dp; flex-wrap: nowrap; margin-top: 2dp; }
 	#nav .tg { flex: 1 1 0; height: 32dp; line-height: 30dp; margin: 1dp; }
 	#nav img { margin-top: 3dp; }

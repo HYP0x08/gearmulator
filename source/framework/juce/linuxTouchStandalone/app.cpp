@@ -3,9 +3,13 @@
 // Replaces JUCE's standalone if gearmulator_LINUX_TOUCH_STANDALONE is set.
 
 #include "audioIo.h"
+#include "fullScreen.h"
 #include "midiIn.h"
 #include "scheduling.h"
+#include "systemMeters.h"
+#include "touchInput.h"
 #include "touchPanel.h"
+#include "touchRouter.h"
 
 #include "juce_audio_processors/juce_audio_processors.h"
 #include "juce_audio_utils/juce_audio_utils.h"
@@ -97,6 +101,7 @@ namespace linuxTouch
 		};
 
 		constexpr juce::uint32 g_colourBackground = 0xff3e4041;
+		constexpr juce::uint32 g_colourSides = 0xff0c0d0e;	// the camera is not noticed there
 		constexpr juce::uint32 g_colourButton = 0xff1f2022;
 		constexpr juce::uint32 g_colourAccent = 0xffd42a1c;
 		constexpr juce::uint32 g_colourText = 0xffe6e9e8;
@@ -105,10 +110,14 @@ namespace linuxTouch
 		// them. A skin for touch devices has a free window size and is shown at that scale
 		constexpr float g_unitsOfShortSide = 412.0f;
 
-		// What the desktop draws on top of the window, in units: the status bar and the line on which an app is swiped
-		// away. They stay where they are when the panel is turned
+		// What the desktop draws on top of a window that is not full screen, in units: the status bar and the line on
+		// which an app is swiped away. They stay where they are when the panel is turned
 		constexpr float g_statusBar = 34.0f;
 		constexpr float g_gestureLine = 16.0f;
+
+		// Kept free on a full screen at both short sides, for the camera in the screen and its round corners
+		constexpr float g_cameraSide = 34.0f;
+		constexpr float g_otherSide = 12.0f;
 
 		// an included skin with this name is for this app
 		constexpr auto g_skinName = "TouchTI";
@@ -231,7 +240,8 @@ namespace linuxTouch
 								juceRmlUi::ElemLight::setFlickerEnabled(_enabled);
 								m_settings.setValue("flicker", _enabled);
 							},
-							[] { juce::JUCEApplicationBase::getInstance()->systemRequestedQuit(); }
+							[] { juce::JUCEApplicationBase::getInstance()->systemRequestedQuit(); },
+							[this] { return m_touches.hasSeveralFingers(); }
 						});
 					}
 				}
@@ -239,10 +249,11 @@ namespace linuxTouch
 				m_octave = juce::jlimit(1, 7, m_settings.getIntValue("octave", 3));
 				addToDesktop(juce::ComponentPeer::windowAppearsOnTaskbar);
 				setBounds(juce::Desktop::getInstance().getDisplays().getPrimaryDisplay()->totalArea);
+				requestFullScreen(getNativeWindow());
 				setVisible(true);
-				if(auto* peer = getPeer())
-					peer->setFullScreen(true);
+				requestFullScreen(getNativeWindow());
 				toFront(true);
+				connectTouch();
 
 				startTimer(500);
 			}
@@ -263,7 +274,7 @@ namespace linuxTouch
 
 			void paint(juce::Graphics& _g) override
 			{
-				_g.fillAll(juce::Colour(g_colourBackground));
+				_g.fillAll(juce::Colour(m_fullScreen ? g_colourSides : g_colourBackground));
 			}
 
 			void resized() override
@@ -349,7 +360,14 @@ namespace linuxTouch
 				const auto statusBar = std::max(0, px(g_statusBar) - std::max(0, getScreenY()));
 
 				auto area = m_content.getLocalBounds();
-				if(turned)
+				if(m_fullScreen)
+				{
+					// the camera is at the top of an upright screen. If the desktop turns the screen it may be on
+					// either side
+					area.removeFromLeft(px(g_cameraSide));
+					area.removeFromRight(px(turned ? g_otherSide : g_cameraSide));
+				}
+				else if(turned)
 				{
 					area.removeFromLeft(statusBar);
 					area.removeFromRight(px(g_gestureLine));
@@ -361,7 +379,7 @@ namespace linuxTouch
 
 				const auto hasPanel = m_panel && m_panel->connect();
 
-				if(!turned && (m_keyboard.isVisible() || !hasPanel))
+				if(!m_fullScreen && !turned && (m_keyboard.isVisible() || !hasPanel))
 					area.removeFromBottom(px(g_gestureLine));	// else the lower edge of the panel is there
 
 				for(auto* button : {&m_buttonKeys, &m_buttonPanic, &m_buttonAudio, &m_buttonQuit})
@@ -441,7 +459,10 @@ namespace linuxTouch
 			void showKeyboard(const bool _show)
 			{
 				if(!_show)
+				{
+					m_touches.releaseNotes();
 					m_keyboardState.allNotesOff(0);
+				}
 				m_keyboard.setVisible(_show);
 				layout();
 			}
@@ -461,6 +482,18 @@ namespace linuxTouch
 					whiteKeys += juce::MidiMessage::isMidiNoteBlack(i) ? 0 : 1;
 				m_keyboard.setKeyWidth(static_cast<float>(m_keyboard.getWidth()) /
 									   static_cast<float>(std::max(1, whiteKeys)));
+			}
+
+			unsigned long getNativeWindow() const
+			{
+				const auto* peer = getPeer();
+				return peer ? static_cast<unsigned long>(
+								  reinterpret_cast<juce::pointer_sized_uint>(peer->getNativeHandle())) : 0;
+			}
+
+			void connectTouch()
+			{
+				m_touchInput.connect(getNativeWindow());
 			}
 
 			void panic()
@@ -568,9 +601,26 @@ namespace linuxTouch
 					return;
 				}
 
+				connectTouch();
+
+				if(const auto fullScreen = isFullScreen(getNativeWindow()); fullScreen != m_fullScreen)
+				{
+					m_fullScreen = fullScreen;
+					layout();
+					repaint();
+				}
+
 				// a skin that was loaded since may have the buttons, or no longer
 				if(const auto hasPanel = m_panel && m_panel->connect(); hasPanel == m_info.isVisible())
 					layout();
+
+				// twice a second would be too nervous for a number
+				if((m_updateMeters = !m_updateMeters))
+				{
+					m_meterState = m_meters.read();
+					if(m_panel)
+						m_panel->setMeters(m_meterState);
+				}
 
 				const auto status = m_audio.getStatus();
 
@@ -587,6 +637,11 @@ namespace linuxTouch
 
 				if(m_panel)
 					m_panel->setStatus(lines.joinIntoString("\n").toStdString());
+
+				// the panel has meters for these
+				lines.add("CPU " + juce::String(m_meterState.cpu) + "%, DSP " + juce::String(m_meterState.dsp) + "%");
+				if(m_meterState.battery >= 0)
+					lines.add("battery " + juce::String(m_meterState.battery) + "%");
 				m_info.setText(lines.joinIntoString("\n"), juce::dontSendNotification);
 			}
 
@@ -602,6 +657,8 @@ namespace linuxTouch
 			juce::Label m_info;
 			juce::MidiKeyboardState m_keyboardState;
 			juce::MidiKeyboardComponent m_keyboard;
+			TouchRouter m_touches{*this, m_keyboard, m_keyboardState};
+			TouchInput m_touchInput{[this](const TouchInput::Event& _event) { m_touches.process(_event); }};
 			std::unique_ptr<juce::AudioProcessorEditor> m_editor;
 			std::function<void(int)> m_setEditorScale;	// of the editor, in percent
 			std::unique_ptr<TouchPanel> m_panel;
@@ -609,6 +666,11 @@ namespace linuxTouch
 			float m_unit = 0.0f;			// of a skin with a free size
 			int m_octave = 3;
 			bool m_inLayout = false;
+			bool m_fullScreen = false;
+
+			SystemMeters m_meters;
+			SystemMeters::State m_meterState;
+			bool m_updateMeters = false;
 		};
 	}
 

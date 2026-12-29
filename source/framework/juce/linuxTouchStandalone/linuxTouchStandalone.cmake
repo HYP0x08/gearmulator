@@ -4,7 +4,7 @@ set(TUS_LINUX_TOUCH_DIR ${CMAKE_CURRENT_LIST_DIR})
 
 function(useLinuxTouchStandalone targetName productName)
 	find_package(PkgConfig REQUIRED)
-	pkg_check_modules(TUS_LINUX_TOUCH REQUIRED IMPORTED_TARGET alsa libpipewire-0.3 libsystemd)
+	pkg_check_modules(TUS_LINUX_TOUCH REQUIRED IMPORTED_TARGET alsa libpipewire-0.3 libsystemd x11 xi)
 
 	set(target ${targetName}_Standalone)
 
@@ -12,10 +12,14 @@ function(useLinuxTouchStandalone targetName productName)
 		${TUS_LINUX_TOUCH_DIR}/app.cpp
 		${TUS_LINUX_TOUCH_DIR}/audioIo.cpp ${TUS_LINUX_TOUCH_DIR}/audioIo.h
 		${TUS_LINUX_TOUCH_DIR}/lcd.cpp ${TUS_LINUX_TOUCH_DIR}/lcd.h ${TUS_LINUX_TOUCH_DIR}/lcdFonts.h
+		${TUS_LINUX_TOUCH_DIR}/fullScreen.cpp ${TUS_LINUX_TOUCH_DIR}/fullScreen.h
 		${TUS_LINUX_TOUCH_DIR}/midiIn.cpp ${TUS_LINUX_TOUCH_DIR}/midiIn.h
 		${TUS_LINUX_TOUCH_DIR}/scheduling.cpp ${TUS_LINUX_TOUCH_DIR}/scheduling.h
+		${TUS_LINUX_TOUCH_DIR}/systemMeters.cpp ${TUS_LINUX_TOUCH_DIR}/systemMeters.h
 		${TUS_LINUX_TOUCH_DIR}/touchGestures.cpp ${TUS_LINUX_TOUCH_DIR}/touchGestures.h
+		${TUS_LINUX_TOUCH_DIR}/touchInput.cpp ${TUS_LINUX_TOUCH_DIR}/touchInput.h
 		${TUS_LINUX_TOUCH_DIR}/touchPanel.cpp ${TUS_LINUX_TOUCH_DIR}/touchPanel.h
+		${TUS_LINUX_TOUCH_DIR}/touchRouter.cpp ${TUS_LINUX_TOUCH_DIR}/touchRouter.h
 	)
 	target_compile_definitions(${target} PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
 	target_link_libraries(${target} PRIVATE PkgConfig::TUS_LINUX_TOUCH)

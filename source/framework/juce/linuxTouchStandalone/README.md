@@ -7,7 +7,7 @@ on a Snapdragon 8 Gen 2. Off by default, a normal build does not change.
 ## Build and install, on the device
 
 Needs a C++17 compiler, CMake, Ninja, pkg-config and the headers of ALSA, PipeWire, libsystemd, X11 (with Xcomposite,
-Xcursor, Xinerama and Xrandr), OpenGL, freetype and fontconfig.
+Xcursor, Xi, Xinerama and Xrandr), OpenGL, freetype and fontconfig.
 
     cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -Dgearmulator_LINUX_TOUCH_STANDALONE=ON \
         -Dgearmulator_BUILD_JUCEPLUGIN_Standalone=ON -Dgearmulator_BUILD_JUCEPLUGIN_VST2=OFF \
@@ -29,22 +29,30 @@ audio runs.
 - **MIDI** (`midiIn`): every raw MIDI input, also one that is plugged in later. Kernels of phones often have no ALSA
   sequencer, which the MIDI input of JUCE needs.
 - **CPU** (`scheduling`): the DSP threads run in real time on two cores of the same cluster.
-- **Window** (`app`): always landscape. In an upright window the picture is turned by a quarter, in a wide one it is not, so
-  the desktop may turn the screen or not. The on-screen keyboard is hidden until its button is pressed.
-- **Fingers** (`touchGestures`): a drag scrolls a list, a long press is a right click (MIDI Learn, the menus of the patch
-  manager, ...).
+- **Window** (`app`, `fullScreen`): always landscape. In an upright window the picture is turned by a quarter, in a wide one
+  it is not, so the desktop may turn the screen or not. Asks the desktop for a full screen, which JUCE does not, and then keeps
+  the short sides free for the camera and the round corners. The on-screen keyboard is hidden until its button is pressed.
+- **Meters** (`systemMeters`): battery, CPU (all cores) and DSP, the share of its core that the busiest DSP thread uses. The
+  last one tells how close dropouts are.
+- **Fingers** (`touchInput`, `touchRouter`): all of them, through XInput 2.2, JUCE only knows the first one on Linux. Fingers
+  on the keyboard play notes. The first one elsewhere is the mouse, while it is down others turn knobs and press buttons.
+- **Gestures** (`touchGestures`): a drag scrolls a list, a scroll bar can be dragged without hitting it exactly, a long press
+  is a right click (MIDI Learn, the menus of the patch manager, ...) unless other fingers are down.
 
 ## Skin
 
 The program selects the included skin with the name `TouchTI` at its first start, after that the one the user picks. Such a skin
 uses the free window mode: the short side of the screen is 412 dp. `touchPanel.h` lists the elements that the program
-fills: the buttons for keyboard, audio, panic, flicker and quit, and `TouchLcd`, a dot matrix display (`lcd`). A skin without
-them still works, the program then shows a bar with its own buttons.
+fills: the buttons for keyboard, audio, panic, flicker and quit, the meters, and `TouchLcd`, a dot matrix display (`lcd`).
+A skin without them still works, the program then shows a bar with its own buttons.
 
 The size of the screen decides on the scale, a "GUI Scale" picked in the menu or in the settings has no effect.
 
 `<light>` (`juceRmlUi/rmlElemLight.h`) is an LED: in a button it is lit while the button is checked, in a knob it is a ring of
 eleven. Lights and the display flicker slightly, like ones that are dimmed by PWM. Setup > System > LEDs turns that off.
+
+The logo of `TouchTI` flashes with the tempo: `logolight` is an element the plugin itself lights, from the LED signal of the
+firmware. Menu > Settings > GUI > "Enable Logo Animation" turns it off.
 
 ## Tests
 

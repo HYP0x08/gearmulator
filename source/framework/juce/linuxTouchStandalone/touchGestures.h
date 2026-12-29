@@ -6,6 +6,9 @@
 #include "RmlUi/Core/ObserverPtr.h"
 #include "RmlUi/Core/Types.h"
 
+#include <deque>
+#include <functional>
+
 namespace juceRmlUi
 {
 	class RmlComponent;
@@ -18,7 +21,10 @@ namespace linuxTouch
 	class TouchGestures final : Rml::EventListener, juce::Timer
 	{
 	public:
-		TouchGestures() = default;
+		// a parameter of events that are not of the finger that is the mouse. It has the gestures
+		static constexpr auto g_otherFinger = "other_finger";
+
+		explicit TouchGestures(std::function<bool()> _hasSeveralFingers);
 		~TouchGestures() override;
 
 		TouchGestures(const TouchGestures&) = delete;
@@ -36,7 +42,10 @@ namespace linuxTouch
 		void onMove(const Rml::Event& _event);
 		void onLongPress();
 		void scrollTo(float _top);
+		float getThrowSpeed() const;
 		void disconnect();
+
+		const std::function<bool()> m_hasSeveralFingers;
 
 		juce::Component::SafePointer<juce::Component> m_componentGuard;
 		juceRmlUi::RmlComponent* m_component = nullptr;
@@ -53,8 +62,9 @@ namespace linuxTouch
 		float m_pressTop = 0;
 
 		float m_top = 0;				// of the list, exact
-		float m_speed = 0;				// pixels per second
+		float m_scrollbarRatio = 0;		// the finger moves the scroll bar if not 0
+		float m_speed = 0;				// of the list after a throw, pixels per second
 		double m_lastTime = 0;
-		float m_lastY = 0;
+		std::deque<std::pair<double, float>> m_track;	// where the finger was lately: time and y
 	};
 }

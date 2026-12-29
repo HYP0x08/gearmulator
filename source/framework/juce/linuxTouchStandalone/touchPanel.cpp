@@ -53,7 +53,7 @@ namespace linuxTouch
 	}
 
 	TouchPanel::TouchPanel(const jucePluginEditorLib::PluginEditorState& _state, Actions _actions) :
-		m_state(_state), m_actions(std::move(_actions))
+		m_state(_state), m_actions(std::move(_actions)), m_gestures(m_actions.hasSeveralFingers)
 	{
 		connect();
 		startTimerHz(30);
@@ -116,6 +116,9 @@ namespace linuxTouch
 			buttonFlicker->setChecked(juceRmlUi::ElemLight::isFlickerEnabled());
 
 		m_status = _document.GetElementById("TouchStatus");
+		m_meterBattery = _document.GetElementById("TouchMeterBattery");
+		m_meterCpu = _document.GetElementById("TouchMeterCpu");
+		m_meterDsp = _document.GetElementById("TouchMeterDsp");
 		m_title = _document.GetElementById("PatchName");
 		m_focusedName = _document.GetElementById("FocusedParameterName");
 		m_focusedValue = _document.GetElementById("FocusedParameterValue");
@@ -156,6 +159,40 @@ namespace linuxTouch
 		if(m_status->GetInnerRML() == rml)
 			return;
 		m_status->SetInnerRML(rml);
+		m_state.getEditor()->getRmlComponent()->enqueueUpdate();
+	}
+
+	void TouchPanel::setMeter(Rml::Element* _meter, const int _percent, const bool _good, const bool _bad)
+	{
+		if(!_meter)
+			return;
+
+		_meter->SetClass("good", _good);
+		_meter->SetClass("bad", _bad);
+
+		// in the skin these are elements within the meter, so that it decides on their place
+		if(auto* fill = _meter->QuerySelector(".fill"))
+			fill->SetProperty(Rml::PropertyId::Width, Rml::Property(static_cast<float>(_percent), Rml::Unit::PERCENT));
+		if(auto* value = _meter->QuerySelector(".value"))
+			value->SetInnerRML(std::to_string(_percent) + '%');
+	}
+
+	void TouchPanel::setMeters(const SystemMeters::State& _state)
+	{
+		connect();
+		if(m_id.isEmpty())
+			return;
+
+		const juceRmlUi::RmlInterfaces::ScopedAccess access(*m_state.getEditor()->getRmlComponent());
+
+		if(m_meterBattery)
+			m_meterBattery->SetClass("none", _state.battery < 0);
+
+		const auto isLow = !_state.charging && _state.battery <= 15;
+		setMeter(m_meterBattery, std::max(0, _state.battery), _state.charging, isLow);
+		setMeter(m_meterCpu, _state.cpu, false, _state.cpu >= 85);
+		setMeter(m_meterDsp, _state.dsp, false, _state.dsp >= 85);
+
 		m_state.getEditor()->getRmlComponent()->enqueueUpdate();
 	}
 
