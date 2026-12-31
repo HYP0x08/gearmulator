@@ -2,6 +2,11 @@
 
 set(TUS_LINUX_TOUCH_DIR ${CMAKE_CURRENT_LIST_DIR})
 
+file(STRINGS ${CMAKE_SOURCE_DIR}/source/cpu/dsp56300/source/dsp56kEmu/jit.h TUS_DSP_PATCHED REGEX m_codePages)
+if(NOT TUS_DSP_PATCHED)
+	message(WARNING "dsp56300.patch is not applied, some sounds will cause dropouts. See ${TUS_LINUX_TOUCH_DIR}/README.md")
+endif()
+
 function(useLinuxTouchStandalone targetName productName)
 	find_package(PkgConfig REQUIRED)
 	pkg_check_modules(TUS_LINUX_TOUCH REQUIRED IMPORTED_TARGET alsa libpipewire-0.3 libsystemd x11 xi)

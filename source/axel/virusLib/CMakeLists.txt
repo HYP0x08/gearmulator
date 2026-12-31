@@ -19,6 +19,7 @@ set(SOURCES
 	hdi08MidiQueue.cpp hdi08MidiQueue.h
 	hdi08TxParser.cpp hdi08TxParser.h
 	hdi08Queue.cpp hdi08Queue.h
+	jitWarmup.cpp jitWarmup.h
 	romfile.cpp romfile.h
 	romloader.cpp romloader.h
 	microcontroller.cpp microcontroller.h
@@ -32,6 +33,12 @@ target_sources(virusLib PRIVATE ${SOURCES})
 source_group("source" FILES ${SOURCES})
 
 target_link_libraries(virusLib PUBLIC synthLib dsp56kEmu)
+
+# The JIT compiles code while the DSP waits for it. A phone is too slow to do that within its short audio buffers, see
+# jitWarmup.h
+if(${CMAKE_PROJECT_NAME}_LINUX_TOUCH_STANDALONE)
+	target_compile_definitions(virusLib PRIVATE VIRUS_FAST_JIT=1)
+endif()
 
 if(DSP56300_DEBUGGER)
 	target_link_libraries(virusLib PUBLIC dsp56kDebugger)

@@ -1,0 +1,98 @@
+--- a/source/dsp56kEmu/dma.cpp
++++ b/source/dsp56kEmu/dma.cpp
+@@ -431,8 +431,12 @@
+ //			auto& dsp = m_peripherals.getDSP();
+ //			auto& mem = dsp.memory();
+ 
++			// firmware may set up an address that has no memory, the DSP reads nonsense then and ignores the writes
++			const auto& mem = m_peripherals.getDSP().memory();
++
+ 			if (bridgedOverlap(_dstArea, _dstAddr, _count) || bridgedOverlap(_srcArea, _srcAddr, _count) ||
+-				externalBusOverlap(_dstArea, _dstAddr, _count))
++				externalBusOverlap(_dstArea, _dstAddr, _count) ||
++				_dstAddr + _count > mem.size(_dstArea) || _srcAddr + _count > mem.size(_srcArea))
+ 			{
+ 				copyIndividual();
+ 			}
+@@ -454,7 +458,8 @@
+ 			_dstArea = MemArea_P;
+ 
+ 		const auto writeIndividual = _dstArea == MemArea_P || isPeripheralAddr(_dstArea, _dstAddr, _count) ||
+-			bridgedOverlap(_dstArea, _dstAddr, _count) || externalBusOverlap(_dstArea, _dstAddr, _count);
++			bridgedOverlap(_dstArea, _dstAddr, _count) || externalBusOverlap(_dstArea, _dstAddr, _count) ||
++			_dstAddr + _count > m_peripherals.getDSP().memory().size(_dstArea);
+ 
+ 		if (readMultiple)
+ 		{
+--- a/source/dsp56kEmu/jit.cpp	2026-12-30 12:27:41
++++ b/source/dsp56kEmu/jit.cpp	2026-12-30 12:27:52
+@@ -8,6 +8,8 @@
+ 
+ #include "asmjit/core/jitruntime.h"
+ 
++#include <algorithm>
++
+ #define WAIT_FOR_PROFILER 0
+ 
+ using namespace asmjit;
+@@ -186,6 +188,13 @@
+ 
+ 	void Jit::addLoop(const JitBlockInfo& _info)
+ 	{
++		// called for every block that a chain puts into place
++		const auto lastPage = (_info.pc + std::max(_info.memSize, 1u) - 1) >> g_codePageShift;
++		if(m_codePages.size() <= lastPage)
++			m_codePages.resize(lastPage + 1, 0);
++		for(auto page = _info.pc >> g_codePageShift; page <= lastPage; ++page)
++			m_codePages[page] = 1;
++
+ 		if(_info.loopBegin != g_invalidAddress && _info.loopEnd != g_invalidAddress)
+ 			addLoop(_info.loopBegin, _info.loopEnd);
+ 	}
+@@ -259,8 +268,18 @@
+ 	{
+ 		m_dsp.memory().forEachAlias(_offset, [this](const TWord _addr)
+ 		{
+-			for (auto& it : m_chains)
+-				it.second->notifyPMemWrite(_addr, it.second.get() == m_currentChain);
++			/*	Most of these writes are data. A DMA channel that clears the delay memory of an effect reports every word
++				of it, and asking each of the chains, one per DSP mode, about all of them stops the DSP for milliseconds.
++			*/
++			if(hasCodeNear(_addr))
++			{
++				for (auto& it : m_chains)
++					it.second->notifyPMemWrite(_addr, it.second.get() == m_currentChain);
++			}
++			else if(m_currentChain)
++			{
++				m_currentChain->notifyPMemWrite(_addr, true);
++			}
+ 
+ 			m_maxUsedPAddress = std::max(m_maxUsedPAddress, static_cast<size_t>(_addr));
+ 		});
+--- a/source/dsp56kEmu/jit.h	2026-12-30 12:27:41
++++ b/source/dsp56kEmu/jit.h	2026-12-30 12:27:41
+@@ -106,6 +106,13 @@
+ 		JitTrampoline& getTrampoline() { return m_trampoline; }
+ 
+ 	private:
++		// Whether a chain has or had code within the same 256 words
++		bool hasCodeNear(const TWord _addr) const
++		{
++			const auto page = _addr >> g_codePageShift;
++			return page < m_codePages.size() && m_codePages[page];
++		}
++
+ 		void checkPMemWrite() noexcept;
+ 		void moveLoopEnd(TWord _begin, TWord _end);
+ 
+@@ -135,6 +142,9 @@
+ 		JitConfig m_config;
+ 
+ 		size_t m_maxUsedPAddress = 0;
++
++		static constexpr uint32_t g_codePageShift = 8;
++		std::vector<uint8_t> m_codePages;	// grows with the highest address that has code
+ 
+ 		// the following data is accessed by JIT code at runtime, it NEEDS to be put last into this struct to be
+ 		// able to use ARM relative addressing, see member ordering in dsp.h

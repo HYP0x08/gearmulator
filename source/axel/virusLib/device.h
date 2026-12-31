@@ -19,6 +19,8 @@ namespace synthLib
 
 namespace virusLib
 {
+	class JitWarmup;
+
 	class Device final : public synthLib::DspClockDevice<dsp56k::EsxiClock>
 	{
 	public:
@@ -65,6 +67,8 @@ namespace virusLib
 		const Arpeggiator& getArpeggiator() const { return m_arpeggiator; }
 
 	private:
+		void createJitWarmups(const std::string& _homePath);
+		void runJitWarmups();
 		bool hasArpeggiators() const override;
 		void processArpeggiators(std::vector<synthLib::SMidiEvent>& _midi, std::vector<synthLib::SMidiEvent>& _out,
 			uint32_t _sampleCount) override;
@@ -78,6 +82,8 @@ namespace virusLib
 
 		const ROMFile m_rom;
 
+		// One per DSP, empty if not used. The threads of the DSPs call them, so they have to outlive m_dsp
+		std::vector<std::unique_ptr<JitWarmup>> m_jitWarmups;
 		std::unique_ptr<DspSingle> m_dsp;
 		DspSingle* m_dsp2 = nullptr;
 		std::unique_ptr<Microcontroller> m_mc;

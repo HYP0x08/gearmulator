@@ -7,6 +7,7 @@
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <set>
 #include <vector>
@@ -163,6 +164,29 @@ namespace linuxTouch
 			return ok;
 		}
 
+		// The kernel can run real-time threads at the full clock, but a phone may have switched that off to save power
+		// (sched_util_clamp_min_rt_default). The governor then only sees how busy a thread was, and a DSP that suddenly
+		// has more to do is late before the clock went up. Any program may ask for more for its own threads. glibc has
+		// no function for this
+		bool requestFullClock(const pid_t _tid)
+		{
+			struct
+			{
+				uint32_t size, policy;
+				uint64_t flags;
+				int32_t nice;
+				uint32_t priority;
+				uint64_t runtime, deadline, period;
+				uint32_t utilMin, utilMax;
+			} attributes{};
+
+			attributes.size = 56;							// SCHED_ATTR_SIZE_VER1
+			attributes.flags = 0x08 | 0x10 | 0x20;			// keep policy and parameters, set utilMin
+			attributes.utilMin = 1024;
+
+			return syscall(SYS_sched_setattr, _tid, &attributes, 0) == 0;
+		}
+
 		void pin(const pid_t _tid, const cpu_set_t& _set)
 		{
 			if(!g_plan.valid)
@@ -296,6 +320,10 @@ namespace linuxTouch
 				continue;
 
 			pin(tid, g_plan.dsp);
+
+			static std::set<pid_t> fullClock;
+			if(g_plan.valid && fullClock.insert(tid).second && !requestFullClock(tid))
+				fprintf(stderr, "Thread \"%s\": unable to request the full clock: %s\n", name.c_str(), strerror(errno));
 
 			if(!_realtime || isRealtime(tid) || isDemoted(tid))
 				continue;

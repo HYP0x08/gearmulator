@@ -32,9 +32,10 @@ namespace linuxTouch
 		constexpr int g_maxBlock = 2048;
 		constexpr int g_pipeWireRate = 48000;
 
-		// A card, a hub or a busy phone whose timing the buffer does not cover: that many dropouts within 10 seconds
-		// add a block to the output buffer. Kept until the program ends
-		constexpr size_t g_growAfterDropouts = 4;
+		// A card, a hub or a busy phone whose timing the buffer does not cover: that many dropouts within this time add
+		// a block to the output buffer. Kept until the program ends
+		constexpr size_t g_growAfterDropouts = 2;
+		constexpr auto g_growTime = 30s;
 		constexpr int g_maxPeriods = 8;
 
 		// While the DSPs boot some blocks take far too long, whatever the card and its buffer are. Not counted
@@ -530,7 +531,8 @@ namespace linuxTouch
 
 				const auto now = Clock::now();
 				dropouts.erase(
-					std::remove_if(dropouts.begin(), dropouts.end(), [&](const auto& _t) { return now - _t > 10s; }),
+					std::remove_if(dropouts.begin(), dropouts.end(),
+								   [&](const auto& _t) { return now - _t > g_growTime; }),
 					dropouts.end());
 				if(addDropout())
 					dropouts.push_back(now);
@@ -538,8 +540,8 @@ namespace linuxTouch
 				if(dropouts.size() >= g_growAfterDropouts && m_periods < g_maxPeriods)
 				{
 					++m_periods;
-					fprintf(stderr, "%zu dropouts within 10 seconds, buffer grows to %d blocks\n", dropouts.size(),
-							m_periods);
+					fprintf(stderr, "%zu dropouts within %d seconds, buffer grows to %d blocks\n", dropouts.size(),
+							static_cast<int>(g_growTime.count()), m_periods);
 					break;		// threadFunc() opens the card again
 				}
 

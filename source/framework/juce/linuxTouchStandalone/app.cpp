@@ -25,6 +25,8 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
 #include "juceRmlUi/rmlElemLight.h"
 #include "juceRmlUi/rmlMenu.h"
 
+#include "dsp56kBase/logging.h"
+
 #include <csignal>
 #include <cstdio>
 
@@ -694,6 +696,11 @@ namespace linuxTouch
 		{
 			for(const auto s : {SIGINT, SIGTERM, SIGHUP})
 				signal(s, [](int) { g_quitRequested = 1; });
+
+			// The emulator writes to its log on the DSP threads. Some sounds read addresses that have no memory, which
+			// is a line for each word: more than a thread can print that has to be in time
+			if(!getenv("TUS_LOG"))
+				Logging::setLogFunc([](const std::string&) {});
 
 			initCores();
 			m_stayAwake = std::make_unique<StayAwake>(JucePlugin_Name);

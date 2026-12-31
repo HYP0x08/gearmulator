@@ -2,6 +2,7 @@
 
 #include "dspMultiTI.h"
 #include "dspSingleSnow.h"
+#include "jitWarmup.h"
 #include "romfile.h"
 
 #include "dsp56kEmu/jit.h"
@@ -41,6 +42,8 @@ namespace virusLib
 
 		if(m_dsp2)
 			m_mc->addDSP(*m_dsp2, true);
+
+		createJitWarmups(_params.homePath);
 
 		bootDSPs(m_dsp.get(), m_dsp2, m_rom, _createDebugger);
 
@@ -89,6 +92,8 @@ namespace virusLib
 
 		m_mc->createDefaultState();
 
+		runJitWarmups();
+
 		// The arpeggiator is played in C++ once the plugin asks for it, see processArpeggiators()
 		if(!m_arpeggiator.readPatterns(m_dsp->getMemory(), m_rom.getModel()))
 			LOG("Arpeggiator patterns not found in this firmware, the firmware keeps playing its own arpeggiator");
@@ -110,6 +115,45 @@ namespace virusLib
 
 		m_mc.reset();
 		m_dsp.reset();
+	}
+
+	void Device::createJitWarmups(const std::string& _homePath)
+	{
+#if VIRUS_FAST_JIT
+		if(_homePath.empty())
+			return;
+
+		const auto path = baseLib::filesystem::validatePath(_homePath) + "jit/";
+		baseLib::filesystem::createDirectory(path);
+
+		const auto name = path + m_rom.getHash().toString() + '_';
+
+		m_jitWarmups.push_back(std::make_unique<JitWarmup>(*m_dsp, name + "a.bin"));
+		if(m_dsp2)
+			m_jitWarmups.push_back(std::make_unique<JitWarmup>(*m_dsp2, name + "b.bin"));
+#endif
+	}
+
+	void Device::runJitWarmups()
+	{
+		if(m_jitWarmups.empty())
+			return;
+
+		std::atomic<size_t> pending = m_jitWarmups.size();
+
+		for(size_t i=0; i<m_jitWarmups.size(); ++i)
+		{
+			auto& dsp = i ? *m_dsp2 : *m_dsp;
+			dsp.runOnDspThread([warmup = m_jitWarmups[i].get(), &pending]
+			{
+				warmup->compile();
+				--pending;
+			});
+		}
+
+		// a DSP thread only runs while there is audio to process
+		while(pending)
+			dummyProcess(8);
 	}
 
 	void Device::getSupportedSamplerates(std::vector<float>& _dst) const
@@ -767,6 +811,11 @@ namespace virusLib
 			// too but not on a path that derails, so keep them as they are.
 			conf.supportBranchAtLoopEnd = _rom.getOsVersion().find("v25") == 0;
 		}
+
+#if VIRUS_FAST_JIT
+		// Takes more than half of the time of the compiler and gains one or two percent on ARM
+		conf.enableOptimizer = false;
+#endif
 
 		jit.setConfig(conf);
 	}
